@@ -5,7 +5,7 @@
 > **Last Updated**: 2026-06-24 (D-P6-BBCOL-03: balloon-balloon 충돌 = 속력 보존 바운스 — 방향은 바뀌되 각 풍선 |v| 불변. §3.10, §4.4, E9/E10, AC.26–30)
 > **Implements Pillar**: P2 (화면이 점수보다 먼저 말한다) + P3 (운은 자주 실력은 깊게)
 > **Engine target**: Pixi.js v8
-> **Scope note**: M0 prototype 범위 1-pager. character + harpoon entity 흡수, difficulty-spawn 인라인 (decisions §2.2). 9섹션 헤더 유지하되 본문 압축. M1 PROCEED 후 정식 GDD 승격 (m1-pre-production.md §retrofit).
+> **Scope note**: M0 prototype 범위 1-pager. character + harpoon entity 흡수, difficulty-spawn 인라인 (decisions §2.2). 9섹션 헤더 유지하되 본문 압축. M1 PROCEED 후 정식 GDD 승격 (M1 마일스톤 §retrofit — 비공개 지식베이스로 옮김).
 
 ---
 
@@ -471,7 +471,7 @@ SPAWN_COUNT_AT(t):
 
 ## 9. Implementation Checklist
 
-> 본 1-pager는 M0 prototype 범위. AC → 자동화 테스트 전 매핑은 Phase D (devops-engineer) 빌드 인프라 완성 후 채움. PROCEED 후 M1에서 정식 9섹션 GDD 승격 (m1-pre-production.md §retrofit).
+> 본 1-pager는 M0 prototype 범위. AC → 자동화 테스트 전 매핑은 Phase D (devops-engineer) 빌드 인프라 완성 후 채움. PROCEED 후 M1에서 정식 9섹션 GDD 승격 (M1 마일스톤 §retrofit — 비공개 지식베이스로 옮김).
 
 ### 진입점
 

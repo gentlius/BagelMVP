@@ -5,7 +5,7 @@
 - **Created**: 2026-05-30
 - **Last Updated**: 2026-05-30
 - **Owned By**: art-director (game-designer 협업)
-- **Status**: Prototype-compressed (2026-05-30). Extras isolated to design/art/draft/art-bible-extras.md.
+- **Status**: Prototype-compressed (2026-05-30). Extras isolated (비공개 지식베이스로 옮김).
 - **Source**: design/gdd/game-concept.md §Visual Identity Anchor
 - **Visual Sample**: design/art/samples/01-character-balloon-sky.html (시각 contract reference)
 
@@ -49,7 +49,7 @@
 - **Design Test**: "이 오브젝트에 직각(90도) 모서리가 존재하는가?" → YES 시 라운딩 보정을 가하거나 즉시 폐기
 - **Pillar Served**: P1 (한 손가락 한 결정) + P2 (화면이 점수보다 먼저 말한다) — 부드러운 형태가 주는 캐주얼 친근감으로 조작 진입 장벽 낮춤(P1), 풍선의 둥근 실루엣이 thumbnail size에서도 가독성 보장(P2)
 
-> **P4 매핑**: P4 (1탭이 다음 런으로)는 §1 시각 정체성 범위 밖. UI 마찰 제로 정책은 UX 흐름의 영역 (design/art/draft/art-bible-extras.md §7 UI/HUD 참조).
+> **P4 매핑**: P4 (1탭이 다음 런으로)는 §1 시각 정체성 범위 밖. UI 마찰 제로 정책은 UX 흐름의 영역 (격리분 §7 UI/HUD 참조 — 비공개 지식베이스로 옮김).
 
 ### 1.3 컬러 매니페스트 및 팔레트 시스템 (Color Philosophy)
 
@@ -93,7 +93,7 @@ AI 에이전트는 그래픽 렌더러 컴포넌트 (visual-juice + entity-textu
 
 ## 2. Mood & Atmosphere (Prototype Core States)
 
-M0 prototype 범위 핵심 상태. S1·S4–S7 및 전환 규칙 전체는 design/art/draft/art-bible-extras.md §[원출처 §2.*] 참조.
+M0 prototype 범위 핵심 상태. S1·S4–S7 및 전환 규칙 전체는 격리분 §[원출처 §2.*] 참조(비공개 지식베이스로 옮김).
 
 ### 2.1 게임 상태별 분위기 매트릭스 (Prototype 핵심)
 
@@ -120,7 +120,7 @@ Critical Pop 0.2s 시퀀스 중 사용자가 동시에 경험하는 시각 cue �
 
 ## 3. Shape Language (Prototype Core)
 
-M0 prototype 필수 형태 명세. Tier hierarchy, UI shape grammar, 형태 통합 표, 체크리스트는 design/art/draft/art-bible-extras.md §[원출처 §3.*] 참조.
+M0 prototype 필수 형태 명세. Tier hierarchy, UI shape grammar, 형태 통합 표, 체크리스트는 격리분 §[원출처 §3.*] 참조(비공개 지식베이스로 옮김).
 
 ### 3.2 Character Silhouette (핵심 요약)
 
@@ -243,7 +243,7 @@ M0 prototype 필수 형태 명세. Tier hierarchy, UI shape grammar, 형태 통�
 | Protanopia/Deuteranopia (적·녹맹) | Lime vs Amber (둘 다 노란 계열, hue 38° vs 84°) | 풍선 2색 차별화 어려움 | **풍선 위 작은 흰색 pattern overlay** (옵션 — Post-MVP). 풍선 색은 카테고리만 (메커니즘 영향 없으므로 critical 아님). Mint 교체로 Magenta-HotPink 충돌 해소됨 |
 | Tritanopia (청·황맹) | Sky Blue vs Cyan (배경-풍선) / **Amber `#FFB73D` vs Lime `#B5FF3D`** (둘 다 노란 계열, hue 38° vs 84°) | 배경-풍선 contrast 저하 + **Amber/Lime 두 풍선 구분 어려움** | (1) Frosted Sky 그라데이션이 자연 brightness 차이 제공 (HSL Lightness 81% vs 62%) — 배경 충분. (2) Amber/Lime은 MVP에서 메커니즘 영향 없으므로 구분 실패가 게임플레이 blocking 아님. Post-MVP에서 색별 효과 도입 시 패턴 overlay 추가 검토 |
 | **Critical Gold 식별** | 황색맹은 Gold 식별 약할 수 있음 | Critical Pop 시각 효과 손실 | **golden outline 2px (#FFD700) + scale 1.1 + outer glow ×2가 모두 동시 발현** → 색 의존 없이 다른 채널로 식별 가능 |
-| **Power-Up 3종 구분** | 색 외 차별화 없으면 colorblind 사용자 불편 | Power-Up 선택 정보 손실 | **각 Power-Up은 고유 아이콘 모양** (멀티샷=화살 ×3, 동결=눈송이, 메가폭탄=∗) 별도 명세 (design/art/draft/art-bible-extras.md §7.4) |
+| **Power-Up 3종 구분** | 색 외 차별화 없으면 colorblind 사용자 불편 | Power-Up 선택 정보 손실 | **각 Power-Up은 고유 아이콘 모양** (멀티샷=화살 ×3, 동결=눈송이, 메가폭탄=∗) 별도 명세 (격리분 §7.4 — 비공개 지식베이스로 옮김) |
 
 > **MVP 결론**: 풍선 색은 메커니즘 영향 없으므로 colorblind 영향 최소. Critical Gold·Power-Up은 색+모양+glow 다중 cue로 식별 보장. **별도 colorblind mode UI는 Post-MVP**.
 
@@ -297,7 +297,7 @@ darkenFilter.brightness(0.3, false);  // S3 진입 시 적용, 0.1s tween
 
 ## 5. Character Design Direction (Prototype Core)
 
-M0 prototype 필수 항목. Animation specs, LOD, Expression/Personality, Post-MVP Skins, §6 핸드오프는 design/art/draft/art-bible-extras.md §[원출처 §5.*] 참조.
+M0 prototype 필수 항목. Animation specs, LOD, Expression/Personality, Post-MVP Skins, §6 핸드오프는 격리분 §[원출처 §5.*] 참조(비공개 지식베이스로 옮김).
 
 ### 5.1 Player Character Visual Archetype
 
@@ -336,13 +336,13 @@ M0 prototype 필수 항목. Animation specs, LOD, Expression/Personality, Post-M
 | **Idle (S2 baseline)** | 정면 향함, 양팔 위로 들어 작살 launcher 잡음, 다리 살짝 벌림 | 안정적·기대감, 호흡 애니메이션 (몸통 ±2% scale 2s 주기) |
 | **S3 Critical 중** | Idle pose 유지, 머티리얼 전체 화이트-핫 글로우 전환 | 캐릭터 silhouette만 보임 (디테일 일시 사라짐) |
 
-> Spawn / Respawn, Drag 이동 중, Fire, Death 포즈 및 animation timing 상세는 design/art/draft/art-bible-extras.md §[원출처 §5.3] + §[원출처 §5.4] 참조.
+> Spawn / Respawn, Drag 이동 중, Fire, Death 포즈 및 animation timing 상세는 격리분 §[원출처 §5.3] + §[원출처 §5.4] 참조(비공개 지식베이스로 옮김).
 
 ---
 
 ## 6. Environment Design Language (Prototype Core)
 
-전체 환경 overview, ambient effects, mobile responsive, §7 핸드오프는 design/art/draft/art-bible-extras.md §[원출처 §6.*] 참조.
+전체 환경 overview, ambient effects, mobile responsive, §7 핸드오프는 격리분 §[원출처 §6.*] 참조(비공개 지식베이스로 옮김).
 
 ### 6.2 Background Sprite Specification
 
@@ -405,7 +405,7 @@ for (let i = 0; i < 8; i++) {
 | L3 | `vfxContainer` | 파편 파티클·Critical 플래시·Power-Up tint | 3 |
 | L4 | `uiContainer` | HUD·메뉴·점수 패널·RETRY 버튼 | 4 (가장 앞) |
 
-> character entity는 balloonContainer 내 zIndex로 처리 (decisions §2.2: character + harpoon → balloon-physics-split 흡수). ambient background effects는 PROCEED 후 vfxContainer 흡수 또는 별도 container 신설 — M1 재검토 (격리: art-bible-extras.md §6.4).
+> character entity는 balloonContainer 내 zIndex로 처리 (decisions §2.2: character + harpoon → balloon-physics-split 흡수). ambient background effects는 PROCEED 후 vfxContainer 흡수 또는 별도 container 신설 — M1 재검토 (격리분 §6.4 — 비공개 지식베이스로 옮김).
 
 **Pixi v8 구현**:
 ```typescript
@@ -423,7 +423,7 @@ const uiContainer      = new Container(); app.stage.addChild(uiContainer);
 
 ## 8. Asset Standards (Bundle Budget)
 
-UI/HUD visual direction (§7), asset category inventory (§8.1), file formats (§8.2), naming convention (§8.3), procedural vs static matrix (§8.4), Vite config hints (§8.6), loading strategy (§8.7)는 design/art/draft/art-bible-extras.md §[원출처 §7.*] + §[원출처 §8.*] 참조.
+UI/HUD visual direction (§7), asset category inventory (§8.1), file formats (§8.2), naming convention (§8.3), procedural vs static matrix (§8.4), Vite config hints (§8.6), loading strategy (§8.7)는 격리분 §[원출처 §7.*] + §[원출처 §8.*] 참조(비공개 지식베이스로 옮김).
 
 ### 8.5 Bundle Size Budget — 초기 vs Lazy 분리
 
