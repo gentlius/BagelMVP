@@ -49,6 +49,8 @@ See `docs/COLLABORATIVE-DESIGN-PRINCIPLE.md` for full protocol and examples.
 
 계획·결정 기록·리뷰·QA 기록·조사·인계서 같은 문서는 저장소 밖 비공개 지식베이스에 둔다. 저장소 문서는 그 문서의 위치를 적지 않는다.
 
+코드·테스트·CI가 읽거나 코드 주석이 명세로 인용하는 문서는 종류와 관계없이 저장소에 둔다.
+
 ## Escalation Policy
 
 Not every decision requires user input. Use this table to determine who decides:
