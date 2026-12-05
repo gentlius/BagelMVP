@@ -18,7 +18,9 @@ import { defineConfig, devices } from '@playwright/test';
 
 export default defineConfig({
   testDir: './tests/e2e',
-  timeout: 90_000,           // 90s per test (60s session + startup margin)
+  // 150s per test. 60s 세션 테스트(GATE-02/03/04)는 고정 대기만 62s(2s + 60s 세션)다.
+  // CI에서 이 테스트가 약 73~93s 걸려 이전 한도 90s를 넘긴 적이 있어 여유를 늘렸다.
+  timeout: 150_000,
   expect: {
     timeout: 10_000,
   },
