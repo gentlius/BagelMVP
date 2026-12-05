@@ -2,42 +2,17 @@
   "$schema": "https://json.schemastore.org/claude-code-settings.json",
   "permissions": {
     "allow": [
-      "Read(//c/Users/joywo/AppData/Local/**)",
-      "Read(//c/Users/joywo/scoop/**)",
-      "Read(//c//**)",
-      "Read(//c/Users/joywo/**)",
-      "Read(//c/Program Files/**)",
-      "Read(//tmp/**)",
       "Skill(design-system)",
       "Skill(design-system:*)",
       "Skill(gate-check)",
       "Skill(gate-check:*)",
-      "Read(//d/Github/ta/$APPDATA/Godot/app_userdata/**)",
-      "Read(//d/Github/ta/$APPDATA/Godot/**)",
-      "Read(//d/Github/ta/$APPDATA/Godot/app_userdata/Seed Money/**)",
-      "Read(//d/Github/ta/$APPDATA/**)",
-      "Read(//c/Program Files \\(x86\\)/**)",
-      "Read(//d/Github/ta/$LOCALAPPDATA/Godot/**)",
-      "Read(//d/Godot4//**)",
       "Skill(sprint-plan)",
       "Skill(sprint-plan:*)",
-      "Read(//c/tools/**)",
-      "Read(//c/Users/**)",
-      "Read(//d/Godot4/**)",
-      "Read(//d/Github/ta/**)",
-      "Read(//mnt/d/**)",
-      "Read(//mnt/**)",
       "WebSearch",
-      "WebFetch(domain:freesound.org)",
-      "Read(//d/dev/ffmpeg/**)"
+      "WebFetch(domain:freesound.org)"
     ],
     "deny": [
       
-    ],
-    "additionalDirectories": [
-      "d:\\Github\\ta\\$APPDATA\\Godot\\app_userdata\\Seed Money",
-      "C:\\Users\\joywo\\AppData\\Roaming\\Godot\\app_userdata\\Seed Money",
-      "D:\\Github\\ta"
     ]
   },
   "hooks": {

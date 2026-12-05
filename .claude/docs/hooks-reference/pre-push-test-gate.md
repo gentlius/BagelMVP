@@ -28,7 +28,7 @@ main 브랜치:    빌드 + 유닛 + 통합 + 스모크 + 퍼포먼스 회귀
 # 클래스 캐시 깨짐, 스크립트 컴파일 오류 등 런타임 전 오류를 모두 잡는다.
 "$GODOT_BIN" --headless \
     --export-release "Windows Desktop" "$BUILD_OUT" \
-    --path "d:/Github/ta"
+    --path "$(pwd)"
 
 # Step 2: GUT 유닛 테스트 전체
 # 존재하지 않는 메서드 호출, 로직 오류, 회귀 등을 잡는다.

@@ -10,7 +10,7 @@
 TEMPLATE_DIR=".claude/memory-template"
 if [ -d "$TEMPLATE_DIR" ]; then
     # Compute Claude's memory path: lowercase drive letter, replace : and / each with -
-    # e.g. D:\Github\ProjectSM -> d--Github-ProjectSM  (Windows Git Bash)
+    # e.g. X:\path\to\game -> x--path-to-game  (Windows Git Bash)
     WINPATH=$(pwd -W 2>/dev/null || pwd)
     FIRST=$(echo "$WINPATH" | cut -c1 | tr 'A-Z' 'a-z')
     REST=$(echo "$WINPATH" | cut -c2-)

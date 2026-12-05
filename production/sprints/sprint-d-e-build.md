@@ -106,7 +106,7 @@ npm/npx/vite 호출은 .cmd 변형 (ExecutionPolicy Restricted — .ps1 막힘):
   npx.cmd playwright install chromium
   npx.cmd vitest run
 
-working directory: d:\developer\github.com\BagelMVP
+working directory: <repo root>
 ```
 
 ---

@@ -56,7 +56,7 @@ if [ -f "$CACHE_FILE" ]; then
     if [ -n "$MISSING_CLASSES" ]; then
         echo "BLOCKED [B] 클래스 캐시 불일치:" >&2
         echo -e "$MISSING_CLASSES" >&2
-        echo "  → 'D:/Godot4/Godot_v4.6.2-stable_win64_console.exe --headless --path . --import' 실행 후 재커밋" >&2
+        echo "  → 'godot --headless --path . --import' 실행 후 재커밋" >&2
         exit 2
     fi
 fi
@@ -89,5 +89,5 @@ fi
 
 훅 실패 시:
 1. **[A] API Contracts 누락** → `tests/unit/test_api_contracts.gd`에 `has_method("누락함수명")` 테스트 추가 후 재커밋
-2. **[B] 클래스 캐시 불일치** → `D:/Godot4/Godot_v4.6.2-stable_win64_console.exe --headless --path . --import` 실행 → `.godot/global_script_class_cache.cfg` stage → 재커밋
+2. **[B] 클래스 캐시 불일치** → `godot --headless --path . --import` 실행 → `.godot/global_script_class_cache.cfg` stage → 재커밋
 3. **[C] 유령 메서드** → `src/`에서 실제 메서드명을 grep으로 확인 후 테스트 수정

@@ -3,7 +3,6 @@
 > **Policy**: 누락 0건 — 모든 오디오 자산은 라이선스 소스 + 제작자 + 사용 범위가
 > 이 파일에 기재되어야 한다. BGM 슬롯이 비어있어도 빌드는 정상 작동 (AudioManager는
 > `console.warn` 1회 후 silent fallback — visual-juice §E9).
-> **Pattern reference**: Seed Money `assets/audio/DOWNLOAD_GUIDE.md` 차용.
 
 ## BGM (3 슬롯 — 사용자 다운로드 후 채움)
 

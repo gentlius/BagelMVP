@@ -178,7 +178,7 @@ if [ -f "$CACHE_FILE" ]; then
     if [ -n "$MISSING_CLASSES" ]; then
         echo "BLOCKED [B] 클래스 캐시 불일치 — 다음 class_name이 Godot 캐시에 없습니다:" >&2
         echo -e "$MISSING_CLASSES" >&2
-        echo "  → 'D:/Godot4/Godot_v4.6.2-stable_win64_console.exe --headless --path . --import'" >&2
+        echo "  → 'godot --headless --path . --import'" >&2
         echo "    실행 후 다시 커밋하세요." >&2
         exit 2
     fi

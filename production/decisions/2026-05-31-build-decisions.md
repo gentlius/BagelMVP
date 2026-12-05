@@ -682,7 +682,7 @@ _(Phase 5 진입 시 append + 통합 정리)_
 - **Owner**: main session (sound-designer + audio-director + 사용자)
 - **Decision**: 사용자가 freesound.org/s/684184/ ("Some Game Background Music Or Something" by Seth_Makes_Sounds, CC0) WAV 34.5MB 다운로드. ffmpeg Gyan 8.1.1 (winget install)로 `OGG q6` 변환 → **3.28MB** (89% 감소, 2:16 loop, bitrate ~201 kbps). `public/audio/bgm/primary.ogg` 배치 (Vite static serve `/audio/bgm/primary.ogg`). `audio-manager.attachListeners` game:start listener에서 `bgmStart('/audio/bgm/primary.ogg')` 호출.
 - **Why**: 사용자 직접 다운로드 + 변환 요청. LICENSE_REGISTRY.md Primary 슬롯 ⚠️ TBD → ✅ 확정. Bundle 영향 0 (static asset lazy fetch, GATE-05 무영향).
-- **ffmpeg 설치 패턴 보존**: `C:\Users\joywo\AppData\Local\Microsoft\WinGet\Packages\Gyan.FFmpeg_Microsoft.Winget.Source_8wekyb3d8bbwe\ffmpeg-8.1.1-full_build\bin\ffmpeg.exe`. winget 설치 후 새 셸이 PATH 갱신 — 현 셸에서는 절대경로 호출. **다음 세션부터 ffmpeg 명령 PATH로 작동**.
+- **ffmpeg 설치 패턴 보존**: `%LOCALAPPDATA%\Microsoft\WinGet\Packages\Gyan.FFmpeg_Microsoft.Winget.Source_8wekyb3d8bbwe\ffmpeg-8.1.1-full_build\bin\ffmpeg.exe`. winget 설치 후 새 셸이 PATH 갱신 — 현 셸에서는 절대경로 호출. **다음 세션부터 ffmpeg 명령 PATH로 작동**.
 - **회고**: SSL 인터셉트 환경 (D-11) 영향 — 첫 winget 시도가 msstore source SSL cert mismatch로 실패. `--source winget` 명시로 winget repo만 한정 → 성공. msstore는 별도 cert 검증 필요 (D-11 NODE_OPTIONS와 같은 환경 issue, npm은 우회됨).
 - **Affected**: `public/audio/bgm/primary.ogg` (3.28MB OGG q6), `src/audio/audio-manager.ts` game:start listener URL, `assets/audio/LICENSE_REGISTRY.md` Primary 행 갱신 (✅ CC0 확정 + Local Path public/ 으로 갱신)
 - **Reviewed by**: sound-designer + audio-director + 사용자

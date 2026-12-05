@@ -39,7 +39,7 @@ DEFER, FAIL 1개라도 있으면 REJECT.
 **기준**: 특정 엔진 버전·장르·팀 구성·IP에 비종속이어야 한다.
 
 - ❌ "Godot 4.6.2의 Jolt 회피 패턴" → 엔진별 docs로 분기, 템플릿 본체 불가
-- ❌ "Seed Money 프로젝트의 종목 표시 포맷" → 프로젝트 잔류
+- ❌ "특정 프로젝트 하나의 화면 표시 포맷" → 프로젝트 잔류
 - ✅ "ADR 작성 시 alternatives 섹션 필수" → 일반 원칙
 
 엔진별/장르별이지만 유용한 자산은 별도 디렉토리(`.claude/docs/engine-specific/`,
