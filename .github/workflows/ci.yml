@@ -6,10 +6,15 @@ on:
   pull_request:
     branches: [main]
 
+# 러너 OS는 모든 잡에서 ubuntu-24.04로 고정한다.
+# ubuntu-latest가 Ubuntu 26.04로 옮겨 가자, 잠긴 Playwright 1.60.0(package-lock.json)의
+# `npx playwright install --with-deps chromium`이 26.04에서 실패했다
+# ("Playwright does not support chromium on ubuntu26.04-x64").
+# 러너 OS를 올릴 때는 그 OS를 지원하는 Playwright로 함께 올리고 아래 runs-on 네 줄을 같이 바꾼다.
 jobs:
   build:
     name: Build
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
@@ -29,7 +34,7 @@ jobs:
 
   unit:
     name: Unit Tests (Vitest)
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
@@ -42,7 +47,7 @@ jobs:
 
   e2e:
     name: E2E Tests (Playwright)
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 15
     needs: build
     steps:
@@ -65,7 +70,7 @@ jobs:
 
   bundle-size:
     name: Bundle Size Gate (<600KB)
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 10
     needs: build
     steps:
