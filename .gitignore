@@ -9,9 +9,13 @@
 Thumbs.db
 Desktop.ini
 
-# === Claude Code Local ===
+# === Agent local files and worktrees ===
+.claude/worktrees/
 .claude/settings.local.json
 CLAUDE.local.md
+AGENTS.local.md
+.local/
+.orca/
 production/session-logs/
 production/session-state/
 

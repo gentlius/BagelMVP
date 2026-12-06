@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "adapters": ["claude"],
+  "packs": {
+    "game-studio": {
+      "engine": "html5",
+      "bundles": ["bootstrap"],
+      "domains": [],
+      "capabilities": [],
+      "include_skills": [],
+      "exclude_skills": [],
+      "exclude_agents": []
+    }
+  },
+  "visibility": "public"
+}
