@@ -8,23 +8,28 @@
  *   GATE-02 — HTTP 200 on page.goto('/')
  *   GATE-03 — 60s session, console.error count = 0 (console.warn allowed per D-P3-SD-01 BGM fallback)
  *   GATE-04 — RAF delta P50 ≥ 58fps (≤17.24ms), P99 ≥ 55fps (≤18.18ms)
- *             Note: CI environment = desktop Chromium, no CPU throttle.
- *             Real device throttle is user's responsibility (m0 §실기 검증).
+ *             CI records measurement validity and FPS as advisories. Verify the targets on real devices.
  *   GATE-05 — dist/assets/*.js total size < 614_400 bytes (600 KB)
  *
- * Decision D-P4-02: RAF-based frame timing instead of globalThis._gameTicker.
- *   Pixi Ticker runs on top of requestAnimationFrame, so RAF timestamp deltas
- *   are equivalent for FPS measurement purposes (same underlying clock).
- *   This avoids requiring src/ modifications (out of qa-lead scope per sprint §11).
- *
- * Decision D-P4-03: GATE-04 measured in CI desktop environment (no CPU throttle).
- *   Real-device throttle measurement is a user-side task (m0 §실기 검증).
- *   CI gate validates "does the game loop run at all at expected speed on desktop".
+ * Decision D-P4-02 uses page-level requestAnimationFrame timestamps for frame timing.
  */
 
 import { test, expect } from '@playwright/test';
-import { readdir, stat } from 'node:fs/promises';
+import { appendFile, readdir, stat } from 'node:fs/promises';
 import { join } from 'node:path';
+import {
+  P50_MIN_FPS,
+  P99_MIN_FPS,
+  summarizeFrames,
+  type FrameSample,
+  type RenderEnv,
+} from './helpers/frame-stats.js';
+
+type FrameSamplingWindow = Window & { _collectFrameSamples?: () => FrameSample[] };
+
+function formatMetric(value: number | null): string {
+  return value?.toFixed(1) ?? 'n/a';
+}
 
 // ---------------------------------------------------------------------------
 // GATE-05: Bundle size assertion (runs independently of browser session)
@@ -56,7 +61,17 @@ test('GATE-05: dist/assets/*.js total < 600 KB', async () => {
 // GATE-02 / GATE-03 / GATE-04: 60-second browser session
 // ---------------------------------------------------------------------------
 
-test('GATE-02/03/04: 60s mobile session — HTTP 200 + 0 console.error + FPS', async ({ page }) => {
+test('GATE-02/03/04: 60s mobile session — HTTP 200 + 0 console.error + FPS', async ({ page }, testInfo) => {
+  const testStart = performance.now();
+
+  function logPhase(name: string, startedAt: number, expectedMs?: number) {
+    const now = performance.now();
+    const duration = Math.round(now - startedAt);
+    const elapsed = Math.round(now - testStart);
+    const overrun = expectedMs === undefined ? '' : ` overrun=${Math.max(0, duration - expectedMs)}ms`;
+    console.log(`[phase] ${name} ${duration}ms t=${elapsed}${overrun}`);
+  }
+
   // Collect console errors (warn is allowed — D-P3-SD-01 BGM silent fallback)
   const consoleErrors: string[] = [];
   page.on('console', (msg) => {
@@ -75,58 +90,81 @@ test('GATE-02/03/04: 60s mobile session — HTTP 200 + 0 console.error + FPS', a
   });
 
   // GATE-02: HTTP 200
+  let phaseStart = performance.now();
   const response = await page.goto('/');
+  logPhase('goto', phaseStart);
   expect(response?.status()).toBe(200);
 
   // DIAGNOSTIC: snapshot page state before canvas wait
+  phaseStart = performance.now();
   await page.waitForTimeout(2000);
+  logPhase('diag-wait', phaseStart);
+  phaseStart = performance.now();
   const diag = await page.evaluate(() => ({
     gameHTML: document.getElementById('game')?.innerHTML?.substring(0, 300) ?? 'NO_GAME_ELEMENT',
     bodyChildren: document.body.children.length,
   }));
+  logPhase('diag-eval', phaseStart);
   console.log('[diag] #game innerHTML:', diag.gameHTML);
   console.log('[diag] body children:', diag.bodyChildren);
 
   // Wait for Pixi canvas to mount (app canvas injected into #game)
+  phaseStart = performance.now();
   await page.waitForSelector('#game canvas', { timeout: 10_000 });
+  logPhase('canvas-wait', phaseStart);
 
   // Scene-entry assertion — title hang regression 감지.
   // bootstrap → gameLoop.start() → game:start emit → __GAME__.isStarted() true.
   // 없으면 60초 무한 탭 세션이 silent title hang에서도 모든 GATE 통과해버림.
+  phaseStart = performance.now();
   await page.waitForFunction(
     () => (window as unknown as { __GAME__?: { isStarted: () => boolean } }).__GAME__?.isStarted() === true,
     null,
     { timeout: 15_000 }
   );
+  logPhase('started-wait', phaseStart);
 
   // ---------------------------------------------------------------------------
   // GATE-04: RAF frame timing — inject measurement script
-  // Collects frame deltas over 60s via requestAnimationFrame callbacks.
-  // Returns { p50: number, p99: number } in fps.
+  // Capture every RAF interval and track visibility across the interval.
   // ---------------------------------------------------------------------------
 
   const SESSION_MS = 60_000;
   const TAP_INTERVAL_MS = 5_000; // tap every 5s to trigger input:fire
 
-  // Inject RAF timing measurement into the page
+  phaseStart = performance.now();
   await page.evaluate(() => {
-    const deltas: number[] = [];
+    const samples: FrameSample[] = [];
     let lastTs: number | null = null;
+    let visibilityChanged = false;
+    let wasHidden = document.visibilityState !== 'visible';
+    let frameId: number;
 
-    function frame(ts: number) {
-      if (lastTs !== null) {
-        const delta = ts - lastTs;
-        if (delta > 0 && delta < 500) { // ignore spikes > 500ms (tab switch etc.)
-          deltas.push(delta);
-        }
-      }
-      lastTs = ts;
-      requestAnimationFrame(frame);
+    function onVisibilityChange() {
+      visibilityChanged = true;
     }
 
-    requestAnimationFrame(frame);
-    (globalThis as unknown as Record<string, unknown>)['_rafDeltas'] = deltas;
+    function frame(ts: number) {
+      const isHidden = document.visibilityState !== 'visible';
+      if (lastTs !== null) {
+        samples.push({ deltaMs: ts - lastTs, interrupted: wasHidden || isHidden || visibilityChanged });
+      }
+      lastTs = ts;
+      wasHidden = isHidden;
+      visibilityChanged = false;
+      frameId = requestAnimationFrame(frame);
+    }
+
+    document.addEventListener('visibilitychange', onVisibilityChange);
+    frameId = requestAnimationFrame(frame);
+    (window as FrameSamplingWindow)._collectFrameSamples = () => {
+      cancelAnimationFrame(frameId);
+      document.removeEventListener('visibilitychange', onVisibilityChange);
+      delete (window as FrameSamplingWindow)._collectFrameSamples;
+      return samples;
+    };
   });
+  logPhase('raf-inject', phaseStart);
 
   // Simulate taps to exercise game systems (input:fire → balloon spawn → VFX)
   const viewport = page.viewportSize();
@@ -134,7 +172,9 @@ test('GATE-02/03/04: 60s mobile session — HTTP 200 + 0 console.error + FPS', a
   const tapY = (viewport?.height ?? 844) / 2;
 
   // Run session — tap every 5 seconds for 60 seconds
+  const sessionPhaseStart = performance.now();
   const startTime = Date.now();
+  let tapCount = 0;
   while (Date.now() - startTime < SESSION_MS) {
     const elapsed = Date.now() - startTime;
     const remaining = SESSION_MS - elapsed;
@@ -144,34 +184,108 @@ test('GATE-02/03/04: 60s mobile session — HTTP 200 + 0 console.error + FPS', a
 
     if (Date.now() - startTime < SESSION_MS) {
       // Double-tap to simulate double-tap input:fire
+      phaseStart = performance.now();
       await page.touchscreen.tap(tapX, tapY);
       await page.waitForTimeout(150);
       await page.touchscreen.tap(tapX, tapY);
+      logPhase(`tap#${++tapCount}`, phaseStart);
+    }
+  }
+  logPhase('session-loop', sessionPhaseStart, SESSION_MS);
+
+  phaseStart = performance.now();
+  const samples = await page.evaluate(() => (window as FrameSamplingWindow)._collectFrameSamples?.() ?? []);
+  logPhase('collect-eval', phaseStart);
+
+  // Probe WebGL on a disposable canvas after collecting the session samples.
+  phaseStart = performance.now();
+  const env = await page.evaluate((): RenderEnv => {
+    const gameCanvas = document.querySelector<HTMLCanvasElement>('#game canvas');
+    const probe = document.createElement('canvas');
+    const gl = probe.getContext('webgl2') ?? probe.getContext('webgl');
+    let renderer: string | null = null;
+    let vendor: string | null = null;
+
+    if (gl) {
+      try {
+        const debugInfo = gl.getExtension('WEBGL_debug_renderer_info');
+        const rendererValue = gl.getParameter(debugInfo?.UNMASKED_RENDERER_WEBGL ?? gl.RENDERER);
+        const vendorValue = gl.getParameter(debugInfo?.UNMASKED_VENDOR_WEBGL ?? gl.VENDOR);
+        renderer = typeof rendererValue === 'string' ? rendererValue : null;
+        vendor = typeof vendorValue === 'string' ? vendorValue : null;
+      } finally {
+        gl.getExtension('WEBGL_lose_context')?.loseContext();
+      }
+    }
+
+    return {
+      renderer,
+      vendor,
+      hardwareConcurrency: navigator.hardwareConcurrency ?? null,
+      devicePixelRatio,
+      canvasWidth: gameCanvas?.width ?? null,
+      canvasHeight: gameCanvas?.height ?? null,
+      userAgent: navigator.userAgent,
+    };
+  });
+  logPhase('env-eval', phaseStart);
+
+  phaseStart = performance.now();
+  const result = { ...summarizeFrames(samples, env), env };
+  const reasons = result.reasons.join(', ') || 'none';
+  const countDetails = `rawCount=${result.rawCount}, excluded.nonPositive=${result.excluded.nonPositive}, ` +
+    `excluded.interrupted=${result.excluded.interrupted}, legacyFilterCount=${result.legacyFilterCount}, ` +
+    `includedCount=${result.includedCount}, over500Count=${result.over500Count}`;
+  const fpsDetails = `P50=${formatMetric(result.fps.p50)} fps, P99=${formatMetric(result.fps.p99)} fps`;
+  const renderer = env.renderer ?? 'unknown';
+
+  console.log(
+    `GATE-04 ${result.status} (reasons: ${reasons}) | ${countDetails} | ` +
+    `rawDeltaMs min=${formatMetric(result.rawDeltaMs.min)}, p50=${formatMetric(result.rawDeltaMs.p50)}, ` +
+    `max=${formatMetric(result.rawDeltaMs.max)} | ${fpsDetails} | ` +
+    `renderer=${renderer}, vendor=${env.vendor ?? 'unknown'}, ` +
+    `canvas=${env.canvasWidth ?? 'n/a'}x${env.canvasHeight ?? 'n/a'}, ` +
+    `DPR=${env.devicePixelRatio}, hardwareConcurrency=${env.hardwareConcurrency ?? 'n/a'}`,
+  );
+  console.log(`GATE-04 RESULT ${JSON.stringify(result)}`);
+  await testInfo.attach('gate-04-fps.json', {
+    body: JSON.stringify({ ...result, samples }),
+    contentType: 'application/json',
+  });
+  testInfo.annotations.push({ type: 'GATE-04', description: `${result.status} (reasons: ${reasons})` });
+
+  const stepSummaryPath = process.env.GITHUB_STEP_SUMMARY;
+  if (stepSummaryPath) {
+    try {
+      await appendFile(stepSummaryPath, [
+        '',
+        '### GATE-04 FPS advisory',
+        '',
+        `- Status: **${result.status}**`,
+        `- Reasons: ${reasons}`,
+        `- Samples: ${countDetails}`,
+        `- Renderer: ${renderer}`,
+        `- FPS: ${fpsDetails}`,
+        '',
+      ].join('\n'));
+    } catch (error) {
+      console.warn('GATE-04 step summary write failed:', error);
     }
   }
 
-  // Collect RAF measurements
-  const fpsResult = await page.evaluate(() => {
-    const deltas = (globalThis as unknown as { _rafDeltas?: number[] })['_rafDeltas'] ?? [];
-
-    if (deltas.length < 10) {
-      return { p50: 0, p99: 0, sampleCount: deltas.length, error: 'Insufficient samples' };
+  // GATE-04 warns on unavailable measurements or missed FPS targets. GATE-02/03 assert functional behavior.
+  if (result.advisory === null) {
+    console.warn(`GATE-04 ADVISORY: ${result.status} (reasons: ${reasons})`);
+  } else {
+    if (!result.advisory.p50Pass) {
+      console.warn(`GATE-04 ADVISORY: P50=${formatMetric(result.fps.p50)} fps, target ≥${P50_MIN_FPS} fps`);
     }
+    if (!result.advisory.p99Pass) {
+      console.warn(`GATE-04 ADVISORY: P99=${formatMetric(result.fps.p99)} fps, target ≥${P99_MIN_FPS} fps`);
+    }
+  }
+  logPhase('summary', phaseStart);
 
-    const sorted = [...deltas].sort((a, b) => a - b);
-    const p50DeltaMs = sorted[Math.floor(sorted.length * 0.50)];
-    const p99DeltaMs = sorted[Math.floor(sorted.length * 0.99)];
-
-    const p50Fps = 1000 / p50DeltaMs;
-    const p99Fps = 1000 / p99DeltaMs;
-
-    return { p50: p50Fps, p99: p99Fps, sampleCount: deltas.length };
-  });
-
-  console.log(`GATE-04 FPS measurement:`);
-  console.log(`  Samples: ${fpsResult.sampleCount}`);
-  console.log(`  P50: ${fpsResult.p50.toFixed(1)} fps`);
-  console.log(`  P99: ${fpsResult.p99.toFixed(1)} fps`);
   console.log(`  console.error count: ${consoleErrors.length}`);
   if (consoleErrors.length > 0) {
     console.log(`  Errors:`);
@@ -189,30 +303,4 @@ test('GATE-02/03/04: 60s mobile session — HTTP 200 + 0 console.error + FPS', a
     pageErrors,
     `GATE-03 FAIL: ${pageErrors.length} uncaught page error(s)`
   ).toHaveLength(0);
-
-  // GATE-04 (FPS) — 전체 advisory로 격하.
-  //
-  // 근거: Linux headless chromium은 software rendering (no GPU) + RAF throttle 으로
-  // Pixi v8 WebGL2 path가 본질적으로 측정 불가.
-  //   - sampleCount: 0 (RAF 자체가 안 도는 케이스 관측 — Ubuntu CI)
-  //   - P50: software rendering으로 58 미달 가능
-  //   - P99: GC/texture upload hitch로 ~180ms worst-frame
-  // CI는 게임이 "동작하는가"(GATE-02 HTTP 200 + GATE-03 0 console.error)만 강제하고,
-  // 실제 FPS 측정은 Phase E.Validate (사용자 iPhone 11 / Galaxy A52 실기)에서 책임.
-  if (fpsResult.sampleCount < 100) {
-    console.warn(
-      `GATE-04 ADVISORY: sampleCount ${fpsResult.sampleCount} < 100 (headless RAF throttle/사용 불가 — Phase E.Validate 실기 검증)`
-    );
-  } else {
-    if (fpsResult.p50 < 58) {
-      console.warn(
-        `GATE-04 ADVISORY: P50 fps ${fpsResult.p50.toFixed(1)} < 58 (headless software rendering — Phase E.Validate)`
-      );
-    }
-    if (fpsResult.p99 < 55) {
-      console.warn(
-        `GATE-04 ADVISORY: P99 fps ${fpsResult.p99.toFixed(1)} < 55 (headless GC/upload hitch — Phase E.Validate)`
-      );
-    }
-  }
 });

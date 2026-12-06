@@ -185,7 +185,7 @@ winget install --id Gyan.FFmpeg --source winget --accept-package-agreements --ac
 | GATE-01 | `npm run build` exit 0 | CI build job |
 | GATE-02 | Preview HTTP 200 응답 | Playwright 테스트 |
 | GATE-03 | Console error 0 (60초, Pixel 5) | E2E 자동 수집 |
-| GATE-04 | FPS P50 ≥58 / P99 ≥55 | Playwright RAF timing |
+| GATE-04 | FPS P50 ≥58 / P99 ≥55 | Playwright RAF timing은 CI에서 측정 상태(MEASURED/UNMEASURABLE)와 FPS를 참고용으로 기록. 기준 판정은 실기에서 수행 |
 | GATE-05 | Bundle < 600 KB | CI bundle-size job |
 
 **자동화**: `.github/workflows/ci.yml` 4-job 파이프라인 (build / unit / e2e / bundle-size)
