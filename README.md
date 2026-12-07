@@ -174,7 +174,7 @@ winget install --id Gyan.FFmpeg --source winget --accept-package-agreements --ac
 ## 라이선스
 
 - **코드**: MIT License — `LICENSE` 참조. © 2026 Studio Oriens
-- **CCGS 파생 파일**: MIT License — `LICENSES/CCGS-MIT.txt` 참조. © 2026 Donchitos. 에이전트 하네스와 템플릿 문서 일부(`.claude/`, `.github/`, `CCGS Skill Testing Framework/`, `docs/`의 엔진 참조·예시·작업 가이드, 루트 `CLAUDE.md`·`UPGRADING.md` 등)는 [Claude Code Game Studios](https://github.com/Donchitos/Claude-Code-Game-Studios)에서 가져왔습니다.
+- **CCGS 파생 파일**: MIT License — `LICENSES/CCGS-MIT.txt` 참조. © 2026 Donchitos. 에이전트 하네스와 템플릿 문서 일부(`.claude/`(생성물 고지 사본: `.oriens/notices/LICENSE-CCGS`), `docs/`의 협업 원칙·엔진 참조 안내·레지스트리, `design/`·`docs/`·`src/`의 `CLAUDE.md`, `design/registry/entities.yaml`, `.gitignore` 등)는 [Claude Code Game Studios](https://github.com/Donchitos/Claude-Code-Game-Studios)에서 가져왔습니다.
 - **BGM**: CC0 Public Domain (Seth_Makes_Sounds) — `assets/audio/LICENSE_REGISTRY.md` 참조
 - **기타 자산**: 모두 procedural (Web Audio synthesis + Pixi Graphics)
 
