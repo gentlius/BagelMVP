@@ -5,6 +5,7 @@ argument-hint: "[file-path or 'all' or 'hud' or 'patterns']"
 user-invocable: true
 allowed-tools: Read, Glob, Grep
 model: sonnet
+effort: high
 agent: ux-designer
 ---
 

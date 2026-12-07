@@ -5,6 +5,7 @@ argument-hint: "[system-name | all | scaffold]"
 user-invocable: true
 allowed-tools: Read, Glob, Grep, Write
 model: sonnet
+effort: medium
 ---
 
 # Test Helpers
@@ -37,12 +38,12 @@ and systems — so every developer writes less boilerplate and more assertions.
 
 ## 2. Detect Engine and Language
 
-Read `.claude/docs/technical-preferences.md` and extract:
+If `.claude/docs/technical-preferences.md` exists, read it and extract:
 - `Engine:` value
 - `Language:` value
 - `Framework:` from the Testing section
 
-If engine is not configured: "Engine not configured. Run `/setup-engine` first."
+If the file is missing or the engine is unconfigured, report "Engine not configured. Run `/setup-engine` first."
 
 ---
 
@@ -390,6 +391,9 @@ After writing: Verdict: **COMPLETE** — helper files created.
 
 ## Next Steps
 
-- Run `/test-setup` if the test framework has not been scaffolded yet.
-- Use `/dev-story` to implement stories — helpers reduce boilerplate in new test files.
-- Run `/skill-test` to validate other skills that may need helper coverage.
+- If `test-setup` is in the current host's installed skill list and the test
+  framework has yet to be scaffolded, run `/test-setup`.
+- If `dev-story` is in the current host's installed skill list, run `/dev-story`
+  to implement stories with the test helpers.
+- If `skill-test` is in the current host's installed skill list, run
+  `/skill-test static [name]` for one skill or `/skill-test static all` for all installed skills.

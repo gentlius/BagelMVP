@@ -5,38 +5,39 @@ argument-hint: "[path-to-file-or-directory]"
 user-invocable: true
 allowed-tools: Read, Glob, Grep, Bash, Task, AskUserQuestion
 model: sonnet
+effort: high
 agent: lead-programmer
 ---
 
 ## Phase 1: Load Target Files
 
-Read the target file(s) in full. Read CLAUDE.md for project coding standards.
+Read the target file(s) given as arguments in full. Read AGENTS.md for project coding standards. If the review needs to discover related implementation, resolve the project's source directories (Source directories in `.oriens/rules/game-studio/README.md`; if that file is absent, use the paths the user gave and the project's settings, and confirm the location with the user only when the scope is still undetermined). Record any related checks that could not be verified and the paths inspected.
 
 ---
 
 ## Phase 2: Identify Engine Specialists
 
-Read `.claude/docs/technical-preferences.md`, section `## Engine Specialists`. Note:
+If `.claude/docs/technical-preferences.md` exists, read its `## Engine Specialists` section. Note:
 
 - The **Primary** specialist (used for architecture and broad engine concerns)
 - The **Language/Code Specialist** (used when reviewing the project's primary language files)
 - The **Shader Specialist** (used when reviewing shader files)
 - The **UI Specialist** (used when reviewing UI code)
 
-If the section reads `[TO BE CONFIGURED]`, no engine is pinned — skip engine specialist steps.
+If the file is missing or the section reads `[TO BE CONFIGURED]`, no engine is pinned — skip engine specialist steps.
 
 ---
 
 ## Phase 3: ADR Compliance Check
 
-**Argument:** `/code-review [file(s)]` may optionally include a story file path as the last argument (e.g., `/code-review src/combat/attack.gd production/epics/combat/story-001.md`). If a story path is provided, read it to extract the governing ADR reference.
+**Argument:** `/code-review [file(s)]` may optionally include a story file path as the last argument (e.g., `/code-review [source]/combat/attack.gd production/epics/combat/story-001.md`). If a story path is provided, read it to extract the governing ADR reference.
 
 Search for ADR references in, in priority order:
 1. The story file (if provided as argument)
 2. Header comments at the top of the implementation files
 3. Commit messages referencing these files (`git log --oneline -- [file]`)
 
-Look for patterns like `ADR-NNN` or `docs/architecture/ADR-`.
+Look for references such as `ADR-0001` or `docs/architecture/adr-0001-[slug].md`. Use the ADR files (`docs/architecture/adr-*.md`) as the index. Follow an explicit legacy file reference if it still resolves.
 
 If no ADR references found, note: "No ADR references found — ADR compliance check skipped. For full ADR compliance review, provide the story path: `/code-review [files] [story-path]`."
 

@@ -5,6 +5,7 @@ argument-hint: "[title] [--review full|lean|solo]"
 user-invocable: true
 allowed-tools: Read, Glob, Grep, Write, Edit, Task, AskUserQuestion
 model: sonnet
+effort: high
 ---
 
 When this skill is invoked:
@@ -117,13 +118,15 @@ Before doing anything else, establish the engine environment:
 
 ## 2. Determine the next ADR number
 
-Scan `docs/architecture/` for existing ADRs to find the next number.
+Find ADRs directly in `docs/architecture/`. Take the numeric IDs from ADR files named `adr-NNNN-*.md`, including older prefixed names with a different number width. Include legacy `NNN-*.md` files when their contents identify them as ADRs (for example, an ADR heading and a decision record). Exclude architecture overviews, control manifests, and reviews. Choose one more than the highest ID, or `0001` when there are no ADRs, and zero-pad to four digits. Write `docs/architecture/adr-[NNNN]-[slug].md` using a lowercase slug. Before writing, recheck the available number and path. If the approved path is no longer available or no four-digit next number exists, stop and confirm the destination with the user.
+
+The ADR files are the index. Recommend renaming legacy ADRs to `adr-0NNN-*.md` and updating their references so readers that look for `adr-*.md` can find them.
 
 ---
 
 ## 3. Gather context
 
-Read related code, existing ADRs, and relevant GDDs from `design/gdd/`.
+Read related code, existing ADR files in `docs/architecture/adr-*.md`, and relevant GDDs from `design/gdd/`. Follow any explicit legacy ADR references that still resolve.
 
 ### 3a: Architecture Registry Check (BLOCKING gate)
 
@@ -336,8 +339,8 @@ to implement it.]
 ```
 
 5.5. **Engine Specialist Validation** — Before saving, spawn the **primary engine specialist** via Task to validate the drafted ADR:
-   - Read `.claude/docs/technical-preferences.md` `Engine Specialists` section to get the primary specialist
-   - If no engine is configured (`[TO BE CONFIGURED]`), skip this step
+   - If `.claude/docs/technical-preferences.md` is missing or no engine is configured (`[TO BE CONFIGURED]`), skip this step
+   - Read the file's `Engine Specialists` section to get the primary specialist
    - Spawn `subagent_type: [primary specialist]` with: the ADR's Engine Compatibility section, Decision section, Key Interfaces, and the engine reference docs path. Ask them to:
      1. Confirm the proposed approach is idiomatic for the pinned engine version
      2. Flag any APIs or patterns that are deprecated or changed post-training-cutoff
@@ -385,8 +388,9 @@ If no GDD sync issues:
   - [A] Write ADR to `docs/architecture/adr-[NNNN]-[slug].md`
   - [B] Not yet — I need to review further
 
-If yes to any write option, write the file, creating the directory if needed.
+If yes to any write option, write the numbered ADR file, creating the directory if needed.
 For option [A] with GDD update: also update the GDD file(s) to use the new names.
+If the user defers writing, keep the ADR as a draft and stop before registry updates and the closing widget.
 
 6. **Update Architecture Registry**
 
@@ -429,13 +433,14 @@ changing, set the old entry to `status: superseded_by: ADR-[NNNN]` and add the n
 After the ADR is written (and registry optionally updated), close with `AskUserQuestion`.
 
 Before generating the widget:
-1. Read `docs/registry/architecture.yaml` — check if any priority ADRs are still unwritten (look for ADRs flagged in technical-preferences.md or systems-index.md as prerequisites)
-2. Check if all prerequisite ADRs are now written. If yes, include a "Start writing GDDs" option.
-3. List ALL remaining priority ADRs as individual options — not just the next one or two.
+1. Gather prerequisite decisions from the architecture plan (e.g., `docs/architecture/architecture.md`), `design/gdd/systems-index.md`, and the ADR dependency sections available for the relevant systems.
+2. Check the ADR files in `docs/architecture/` to establish which prerequisite decisions have records. Include a "Start writing GDDs" option when all prerequisites are recorded and a system still needs a GDD.
+3. List all remaining priority ADRs as individual options.
+4. State the observed registry result: updated after approval, deferred (including skipped), no entries proposed, or approved but the write failed.
 
 Widget format:
 ```
-ADR-[NNNN] written and registry updated. What would you like to do next?
+ADR-[NNNN] written at [path]. Registry: [actual result]. What would you like to do next?
 [1] Write [next-priority-adr-name] — [brief description from prerequisites list]
 [2] Write [another-priority-adr] — [brief description]  (include ALL remaining ones)
 [N] Start writing GDDs — run `/design-system [first-undesigned-system]` (only show if all prerequisite ADRs are written)

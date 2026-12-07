@@ -87,7 +87,7 @@
 | `/test-helpers` | Generate engine-specific test helper libraries for the test suite |
 | `/test-evidence-review` | Quality review of test files and manual evidence documents |
 | `/test-flakiness` | Detect non-deterministic (flaky) tests from CI run logs |
-| `/skill-test` | Validate skill files for structural compliance and behavioral correctness |
+| `/skill-test` | Run structural checks with `static [name]` or `static all` |
 | `/skill-improve` | Improve a skill using a test-fix-retest loop — diagnose, propose fix, rewrite, verify |
 
 ## Production

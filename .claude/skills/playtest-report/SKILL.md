@@ -5,6 +5,7 @@ argument-hint: "[new|analyze path-to-notes] [--review full|lean|solo]"
 user-invocable: true
 allowed-tools: Read, Glob, Grep, Write, Task, AskUserQuestion
 model: sonnet
+effort: medium
 ---
 
 ## Phase 1: Parse Arguments

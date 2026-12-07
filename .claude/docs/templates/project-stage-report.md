@@ -30,18 +30,19 @@
 
 ### Source Code
 - **Status**: [X%] complete
-- **Files Found**: [N] source files in `src/`
+- **Source Scope**: [actual paths checked by /project-stage-detect, or undetermined]
+- **Files Found**: [N game implementation files in the confirmed scope, or unverified]
 - **Major Systems Identified**:
-  - ✅ [System 1] (`src/path/`) — [brief status]
-  - ✅ [System 2] (`src/path/`) — [brief status]
-  - ⚠️  [System 3] (`src/path/`) — [issue or incomplete]
+  - ✅ [System 1] (`[actual-system-path]`) — [brief status]
+  - ✅ [System 2] (`[actual-system-path]`) — [brief status]
+  - ⚠️  [System 3] (`[actual-system-path]`) — [issue or incomplete]
 - **Key Gaps**:
   - [ ] [Missing system 1 + impact]
   - [ ] [Missing system 2 + impact]
 
 ### Architecture Documentation
 - **Status**: [X%] complete
-- **ADRs Found**: [N] decisions documented in `docs/architecture/`
+- **ADRs Found**: [N] files matching `docs/architecture/adr-*.md`
 - **Coverage**:
   - ✅ [Decision area 1] — documented
   - ⚠️  [Decision area 2] — undocumented but implemented
@@ -174,12 +175,9 @@ design/
   narrative/     [N] files
   levels/        [N] files
 
-src/
-  core/          [N] files
-  gameplay/      [N] files
-  ai/            [N] files
-  networking/    [N] files
-  ui/            [N] files
+[actual source root]  [N] game implementation files
+  [observed system]   [N] files
+[other source root]   [N] game implementation files
 
 docs/
   architecture/  [N] ADRs

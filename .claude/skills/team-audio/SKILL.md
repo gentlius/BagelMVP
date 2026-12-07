@@ -5,6 +5,7 @@ argument-hint: "[feature or area to design audio for] [--review full|lean|solo]"
 user-invocable: true
 allowed-tools: Read, Glob, Grep, Write, Edit, Bash, Task, AskUserQuestion, TodoWrite
 model: sonnet
+effort: medium
 ---
 
 If no argument is provided, output usage guidance and exit without spawning any agents:
@@ -89,7 +90,7 @@ Spawn the **primary engine specialist** in parallel (from `.claude/docs/technica
 - Known audio system changes in the pinned engine version that affect the integration plan?
 - Output: engine audio integration notes to merge with the technical-artist's plan
 
-If no engine is configured, skip the specialist spawn.
+If `.claude/docs/technical-preferences.md` is missing or no engine is configured, skip the specialist spawn.
 
 ### Step 4: Code Integration (gameplay-programmer)
 Spawn the `gameplay-programmer` agent to:

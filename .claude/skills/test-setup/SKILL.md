@@ -5,6 +5,7 @@ argument-hint: "[force]"
 user-invocable: true
 allowed-tools: Read, Glob, Grep, Bash, Write
 model: sonnet
+effort: medium
 ---
 
 # Test Setup
@@ -25,8 +26,8 @@ A test framework installed at sprint four costs 3 sprints.
 ## Phase 1: Detect Engine and Existing State
 
 1. **Read engine config**:
-   - Read `.claude/docs/technical-preferences.md` and extract the `Engine:` value.
-   - If engine is not configured (`[TO BE CONFIGURED]`), stop:
+   - If `.claude/docs/technical-preferences.md` exists, read it and extract the `Engine:` value.
+   - If the file is missing or the engine is unconfigured (`[TO BE CONFIGURED]`), stop:
      "Engine not configured. Run `/setup-engine` first, then re-run `/test-setup`."
 
 2. **Check for existing test infrastructure**:

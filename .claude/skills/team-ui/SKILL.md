@@ -5,6 +5,7 @@ argument-hint: "[UI feature description] [--review full|lean|solo]"
 user-invocable: true
 allowed-tools: Read, Glob, Grep, Write, Edit, Bash, Task, AskUserQuestion, TodoWrite
 model: sonnet
+effort: medium
 ---
 When this skill is invoked, orchestrate the UI team through a structured pipeline.
 
@@ -110,7 +111,7 @@ Before implementation begins, spawn the **engine UI specialist** (from `.claude/
 - Recommended widget/node structure for the engine?
 - Output: engine UI implementation notes to hand off to ui-programmer before they begin
 
-If no engine is configured, skip this step.
+If `.claude/docs/technical-preferences.md` is missing or no engine is configured, skip this step.
 
 Delegate to **ui-programmer**:
 - Implement the UI following the UX spec and visual design spec

@@ -66,5 +66,4 @@
 - [ ] **이 스프린트에서 내린 아키텍처 결정이 모두 ADR로 작성됨** (Technical Director 서명)
 - [ ] Test cases written and executed for all new features
 - [ ] Asset naming and format standards met
-- [ ] `--export-release` 빌드 성공 + SCRIPT ERROR 없음. QA Lead 서명.
-
+- [ ] 릴리스 산출물(별도 빌드 명령이 없는 웹은 배포 파일 묶음)을 `.claude/docs/coding-standards.md` 「빌드 검증」 기준으로 실행 확인 + 빌드·실행 로그에 런타임 오류 없음, 웹은 브라우저 콘솔 포함 (예: Godot `--export-release`, `SCRIPT ERROR`). QA Lead 서명.

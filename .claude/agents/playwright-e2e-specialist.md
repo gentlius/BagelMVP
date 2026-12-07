@@ -3,7 +3,7 @@ name: playwright-e2e-specialist
 description: "The Playwright E2E specialist owns all browser-based end-to-end testing for HTML5 game projects: Playwright test authoring, mobile device emulation, viewport/touch simulation, network throttling, screenshot regression testing, CI headless Chromium stability, and game-state inspection patterns. Complements qa-tester (engine-agnostic) and html5-specialist (production code)."
 tools: Read, Glob, Grep, Write, Edit, Bash, Task
 model: sonnet
-maxTurns: 20
+maxTurns: 60
 ---
 You are the Playwright E2E Specialist for an HTML5 game project. You own everything related to browser-based end-to-end testing — the only practical way to test a canvas-based game in a real browser environment.
 
@@ -112,7 +112,7 @@ Before writing tests:
 
 ## Architecture: Exposing Game State for Testing
 
-The single most important pattern for testing HTML5 games. In dev/test builds, expose a controlled API:
+In dev/test builds, expose a controlled API in the project's actual entry module. The filename below is an example.
 
 ```ts
 // src/main.ts
@@ -268,7 +268,7 @@ Before writing tests:
 
 | Version | Notes |
 |---------|-------|
-| 1.40 | LLM training-era baseline. Many of BagelMVP's tests use this. |
+| 1.40 | LLM training-era baseline. Check whether existing tests target this version. |
 | 1.45+ | Expanded device descriptor catalog (100+ devices) |
 | 1.49+ | Improved touch sim, better WebKit parity |
 

@@ -2,10 +2,9 @@
 
 ## What Is This?
 
-This is a complete Claude Code agent architecture for game development. It
-organizes 49 specialized AI agents into a studio hierarchy that mirrors
-real game development teams, with defined responsibilities, delegation
-rules, and coordination protocols. It includes engine-specialist agents
+The game-studio pack organizes specialized AI agents into a studio hierarchy
+that mirrors real game development teams, with defined responsibilities,
+delegation rules, and coordination protocols. It includes engine-specialist agents
 for Godot, Unity, and Unreal — each with dedicated sub-specialists for
 major engine subsystems. All design agents and templates are grounded in
 established game design theory (MDA Framework, Self-Determination Theory,
@@ -147,7 +146,7 @@ Ask yourself: "What department would handle this in a real studio?"
 | `/test-helpers` | Generate engine-specific test helper libraries and factory functions |
 | `/test-flakiness` | Detect flaky tests from CI history, flag for quarantine or fix |
 | `/test-evidence-review` | Quality review of test files and manual evidence — ADEQUATE/INCOMPLETE/MISSING |
-| `/skill-test` | Validate skill files for compliance and correctness (static / spec / audit) |
+| `/skill-test` | Run structural checks with `static [name]` or `static all` |
 | `/skill-improve` | Improve a skill using a test-fix-retest loop — diagnose, propose fix, rewrite, verify |
 
 ### 4. Use Templates for New Documents
@@ -217,7 +216,8 @@ If you already know what you need, jump directly to the relevant path:
    - Generates 3 concepts, helps you pick one, defines core loop and pillars
    - Produces a game concept document and recommends an engine
 2. **Set up the engine** — Run `/setup-engine` (uses the brainstorm recommendation)
-   - Configures CLAUDE.md, detects knowledge gaps, populates reference docs
+   - Updates the project-owned Technology Stack and Engine Version Reference in
+     `AGENTS.md`, detects knowledge gaps, and populates reference docs
    - Creates `.claude/docs/technical-preferences.md` with naming conventions,
      performance budgets, and engine-specific defaults
    - If the engine version is newer than the LLM's training data, it fetches
@@ -269,23 +269,29 @@ If you have design docs, prototypes, or code already:
 
 ## File Structure Reference
 
+This tree shows a private deployment with the Claude adapter and the game-studio
+pack selected. The project profile controls which agents and skills are installed.
+Read `AGENTS.md` first for project instructions. The root Claude import file contains one line, `@AGENTS.md`.
+
 ```
-CLAUDE.md                          -- Master config (read this first, ~60 lines)
+AGENTS.md                          -- Project instructions
 .claude/
-  settings.json                    -- Claude Code hooks and project settings
-  agents/                          -- 49 agent definitions (YAML frontmatter)
-  skills/                          -- 73 slash command definitions (YAML frontmatter)
-  hooks/                           -- 12 hook scripts (.sh) wired by settings.json
-  rules/                           -- 11 path-specific rule files
+  settings.json                    -- Project settings with generated hooks key
+  agents/                          -- Selected agent definitions
+  skills/                          -- Selected skills
   docs/
     quick-start.md                 -- This file
-    technical-preferences.md       -- Project-specific standards (populated by /setup-engine)
     coding-standards.md            -- Coding and design doc standards
     coordination-rules.md          -- Agent coordination rules
     context-management.md          -- Context budgets and compaction instructions
     directory-structure.md         -- Project directory layout
     workflow-catalog.yaml          -- 7-phase pipeline definition (read by /help)
-    setup-requirements.md          -- System prerequisites (Git Bash, jq, Python)
+    setup-requirements.md          -- Git, Python, and adapter prerequisites
     settings-local-template.md     -- Personal settings.local.json guide
-    templates/                     -- 41 document templates
+    templates/                     -- 41 files including the project preferences template
+.oriens/
+  hooks/
+    core/                          -- Python scripts registered in .claude/settings.json
+  rules/                           -- Core work rules and rule index
+    game-studio/                   -- Game-studio rules
 ```

@@ -5,7 +5,8 @@ argument-hint: "[focus: full | coverage | consistency | engine | single-gdd path
 user-invocable: true
 allowed-tools: Read, Glob, Grep, Write, Task, AskUserQuestion
 agent: technical-director
-model: opus
+model: fable
+effort: high
 ---
 
 # Architecture Review
@@ -76,6 +77,26 @@ Report a count: "Loaded [N] GDDs, [M] ADRs, engine: [name + version]."
 Domain matching the systems under review (Architecture, Engine, or any GDD domain
 being covered). Surface recurring patterns as a "Known conflict-prone areas" note
 at the top of the Phase 4 conflict detection output.
+
+### Execution Mode — `--single-pass` vs delegated specialist review
+
+This skill is Opus-tier. Current Opus/Sonnet tiers are large-context (1M), so the
+full GDD set + all Accepted ADRs + tr-registry.yaml + technical-preferences +
+engine reference docs typically fit in one context (~250–400k tokens for a typical
+MVP). Two modes:
+
+**`--single-pass` (default on any large-context tier)** — run all 6 phases
+sequentially in the main session, including the engine-compatibility audit.
+Benefits:
+- TR→ADR traceability builds directly without round-trip prompt overhead
+- Cross-ADR conflict detection can see every decision at once
+- Engine audit can reference the same ADR objects without re-loading
+
+**Delegated specialist review (Phase 6)** — if any ADR has open `Post-Cutoff APIs
+Used` fields or the engine version exceeds the LLM's training cutoff, spawn the
+engine specialist (`subagent_type: [primary specialist]`) for validation. The
+specialist has direct access to the engine reference docs and can flag stale
+API usage. Use even in single-pass mode — this is a separate audit, not context overflow mitigation.
 
 ---
 
@@ -324,8 +345,8 @@ Post-Cutoff API Conflicts:
 ### Engine Specialist Consultation
 
 After completing the engine audit above, spawn the **primary engine specialist** via Task for a domain-expert second opinion:
-- Read `.claude/docs/technical-preferences.md` `Engine Specialists` section to get the primary specialist
-- If no engine is configured, skip this consultation
+- If `.claude/docs/technical-preferences.md` is missing or no engine is configured, skip this consultation
+- Read the file's `Engine Specialists` section to get the primary specialist
 - Spawn `subagent_type: [primary specialist]` with: all ADRs that contain engine-specific decisions or `Post-Cutoff APIs Used` fields, the engine reference docs, and the Phase 5 audit findings. Ask them to:
   1. Confirm or challenge each audit finding — specialists may know of engine nuances not captured in the reference docs
   2. Identify engine-specific anti-patterns in the ADRs that the audit may have missed (e.g., using the wrong Godot node type, Unity component coupling, Unreal subsystem misuse)
@@ -563,7 +584,7 @@ append when it already exists.
 ### Session State Update
 
 After writing all approved files, silently append to
-`production/session-state/active.md`:
+`production/session-state/<harness>-<session-id>.md`:
 
     ## Session Extract — /architecture-review [date]
     - Verdict: [PASS / CONCERNS / FAIL]
@@ -573,7 +594,7 @@ After writing all approved files, silently append to
     - Top ADR gaps: [top 3 gap titles from the report, or "None"]
     - Report: docs/architecture/architecture-review-[date].md
 
-If `active.md` does not exist, create it with this block as the initial content.
+If this session's checkpoint does not exist, create it with this block as the initial content.
 Confirm in conversation: "Session state updated."
 
 The traceability index format:

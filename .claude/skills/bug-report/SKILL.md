@@ -5,6 +5,7 @@ argument-hint: "[description] | analyze [path-to-file]"
 user-invocable: true
 allowed-tools: Read, Glob, Grep, Write
 model: sonnet
+effort: medium
 ---
 
 ## Phase 1: Parse Arguments

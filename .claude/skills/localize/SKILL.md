@@ -30,11 +30,13 @@ RTL layout testing, and localization QA sign-off.
 
 If no subcommand is provided, output usage and stop. Verdict: **FAIL** — missing required subcommand.
 
+For any mode that reads implementation, resolve the project's source directories (Source directories in `.oriens/rules/game-studio/README.md`; if that file is absent, use the paths the user gave and the project's settings, and confirm the location with the user only when the scope is still undetermined). If the source scan cannot be completed, record the paths checked and mark its results unverified. Continue independent string-table checks when their inputs are available.
+
 ---
 
 ## Phase 2A: Scan Mode
 
-Search `src/` for hardcoded user-facing strings:
+Search the source directories for hardcoded user-facing strings:
 
 - String literals in UI code not wrapped in a localization function (`tr()`, `Tr()`, `NSLocalizedString`, `GetText`, etc.)
 - Concatenated strings that should be parameterized
@@ -56,7 +58,7 @@ Report all findings with file paths and line numbers. This mode is read-only —
 
 ## Phase 2B: Extract Mode
 
-- Scan all source files for localized string references
+- Scan the source directories for localized string references
 - Compare against the existing string table in `assets/data/strings/`
 - Generate new entries for strings not yet keyed
 - Suggest key names following the convention: `[category].[subcategory].[description]`
@@ -83,7 +85,7 @@ Read all string table files in `assets/data/strings/`. For each locale, check:
 - **Placeholder mismatches** — source has `{name}` but translation omits it or adds extras
 - **String length violations** — translation exceeds the character limit recorded in the source `context` field
 - **Plural form count** — locale requires N plural forms; translation provides fewer
-- **Orphaned keys** — translation exists but nothing in `src/` references the key
+- **Orphaned keys** — translation exists and a completed search of the source directories finds no reference
 - **Stale translations** — source string changed after translation was written (flag for re-translation)
 - **Encoding** — non-ASCII characters present and font atlas supports them (flag if uncertain)
 
@@ -268,7 +270,7 @@ Glob `assets/audio/vo/[locale]/` for all `.wav`/`.ogg` files. Cross-reference ag
 
 ### VO Pipeline: Integrate
 
-Grep `src/` for VO audio references. Verify each referenced path exists in `assets/audio/vo/[locale]/`. Report broken references.
+Grep the source directories for VO audio references. Verify each referenced path exists in `assets/audio/vo/[locale]/`. Report broken references.
 
 ---
 

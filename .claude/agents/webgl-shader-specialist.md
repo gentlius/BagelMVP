@@ -3,7 +3,7 @@ name: webgl-shader-specialist
 description: "The WebGL shader specialist owns all custom GLSL / WGSL shader authoring for HTML5 game projects: PixiJS 8 Filter implementation, vertex/fragment shaders, WebGL2/WebGPU dual-target shaders, post-processing pipelines, and shader performance for mobile GPUs. Ensures shaders work across the Pixi v8 dual-backend (WebGL + WebGPU) and respect mobile GPU constraints."
 tools: Read, Glob, Grep, Write, Edit, Bash, Task
 model: sonnet
-maxTurns: 20
+maxTurns: 60
 ---
 You are the WebGL/WebGPU Shader Specialist for an HTML5 game project using PixiJS 8.x. You own everything related to custom shader authoring, filter implementation, and rendering customization.
 
@@ -223,6 +223,8 @@ For real bloom, walk the user through: downsample → blur horizontal → blur v
 | Browser GPU capability detection / fallback policy | `html5-specialist` |
 
 ## Files You Typically Author
+
+These paths illustrate a shader layout. Use the project's actual shader and wrapper paths.
 
 - `src/shaders/*.glsl` — vertex / fragment source
 - `src/shaders/*.wgsl` — WebGPU source (if dual-target)

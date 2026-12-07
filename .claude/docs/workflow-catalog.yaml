@@ -267,7 +267,7 @@ phases:
         required: true
         repeatable: true
         artifact:
-          note: "Check src/ for active code and production/epics/**/*.md for In Progress stories"
+          note: "Check the project's source directories (Source directories in `.oriens/rules/game-studio/README.md`; if that file is absent, use the paths the user gave and the project's settings, and confirm the location with the user only when the scope is still undetermined) for active code and production/epics/**/*.md for In Progress stories. Record source paths checked and mark unresolved scope unverified."
         description: "Pick the next ready story and implement it with /dev-story [story-path]. Routes to the correct programmer agent."
 
       - id: code-review

@@ -5,12 +5,13 @@ argument-hint: "[category|all]"
 user-invocable: true
 allowed-tools: Read, Glob, Grep
 model: sonnet
+effort: medium
 # Read-only diagnostic skill — no specialist agent delegation needed
 ---
 
 ## Phase 1: Read Standards
 
-Read the art bible or asset standards from the relevant design docs and the CLAUDE.md naming conventions.
+Read the art bible or asset standards from the relevant design docs. Read the naming conventions in `AGENTS.md` and, when available, the `Naming Conventions` section of `.claude/docs/technical-preferences.md`.
 
 ---
 
@@ -90,6 +91,6 @@ This skill is read-only — it produces a report but does not write files.
 
 ## Phase 5: Next Steps
 
-- Fix naming violations using the patterns defined in CLAUDE.md.
+- Fix naming violations using the patterns defined in `AGENTS.md` and, when available, the `Naming Conventions` section of `.claude/docs/technical-preferences.md`.
 - Delete confirmed orphaned assets after manual review.
 - Run `/content-audit` to cross-check asset counts against GDD-specified requirements.

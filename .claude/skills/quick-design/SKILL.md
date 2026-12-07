@@ -5,6 +5,7 @@ argument-hint: "[brief description of the change]"
 user-invocable: true
 allowed-tools: Read, Glob, Grep, Write, Edit, AskUserQuestion
 model: sonnet
+effort: medium
 ---
 
 # Quick Design

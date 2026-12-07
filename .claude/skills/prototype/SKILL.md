@@ -5,6 +5,7 @@ argument-hint: "[concept-description] [--path html|engine|paper] [--review full|
 user-invocable: true
 allowed-tools: Read, Glob, Grep, Write, Edit, Bash, Task, AskUserQuestion
 model: sonnet
+effort: medium
 agent: prototyper
 isolation: worktree
 ---
@@ -94,7 +95,7 @@ Read `design/gdd/game-concept.md` if it exists. Extract:
 - Core fantasy (what the player is supposed to feel)
 - Core loop (the moment-to-moment action being tested)
 
-Read `CLAUDE.md` and `.claude/docs/technical-preferences.md` for the engine and
+Read `AGENTS.md` and `.claude/docs/technical-preferences.md` for the engine and
 language in use.
 
 ---
@@ -250,7 +251,7 @@ If scope covers more than one mechanic, cut it down. When in doubt, cut more.
 
 Present this plan to the user before building. Get confirmation before proceeding.
 
-Once confirmed, write a session checkpoint to `production/session-state/active.md`
+Once confirmed, write a session checkpoint to `production/session-state/<harness>-<session-id>.md`
 (create `production/session-state/` if it does not exist). Include: concept name,
 hypothesis, path chosen, scope bullet points, and current phase ("Phase 5 —
 Implement"). This lets the next session resume without starting over if the session
@@ -532,7 +533,7 @@ gate implications. Hard cap: ~4 hours.
    - Result (YES it works / NO it doesn't / PARTIAL — needs more investigation)
    - What to do next (add to current sprint / investigate further / abandon the idea)
 
-7. **Update `production/session-state/active.md`** to clear the spike and return to the current sprint state.
+7. **Update `production/session-state/<harness>-<session-id>.md`** to clear the spike and return to the current sprint state.
 
 **No CD gate. No phase gate. No PROCEED/PIVOT/KILL.** Spike results inform decisions; they don't make them. The developer decides whether to add the mechanic/approach to the sprint backlog based on what the spike revealed.
 

@@ -5,6 +5,7 @@ argument-hint: "[focus-area: full | layers | data-flow | api-boundaries | adr-au
 user-invocable: true
 allowed-tools: Read, Glob, Grep, Write, Bash, AskUserQuestion, Task
 model: sonnet
+effort: high
 agent: technical-director
 ---
 
@@ -381,7 +382,7 @@ Show the proposed Document Status block inline, then use `AskUserQuestion`:
 
 ## Phase 8: Handoff
 
-**Step 1 — Update session state**: Write a summary to `production/session-state/active.md` covering: artifact written, TD/LP sign-off verdicts, any blockers, required ADRs remaining, and next step.
+**Step 1 — Update session state**: Write a summary to `production/session-state/<harness>-<session-id>.md` covering: artifact written, TD/LP sign-off verdicts, any blockers, required ADRs remaining, and next step.
 
 **Step 2 — Output the handoff** using exactly this template (no freeform prose, no rephrasing of section titles):
 

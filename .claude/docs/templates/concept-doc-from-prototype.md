@@ -273,7 +273,7 @@
 ## 14. Appendix: Prototype Assets
 
 **Code**:
-- Location: `prototypes/[name]/src/`
+- Location: `[actual implementation path under the prototype argument]`
 - Status: [Archival | Partial reuse | Full reuse]
 
 **Art/Audio** (if any):

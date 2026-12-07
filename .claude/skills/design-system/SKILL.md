@@ -5,6 +5,7 @@ argument-hint: "<system-name> [--review full|lean|solo]"
 user-invocable: true
 allowed-tools: Read, Glob, Grep, Write, Edit, Task, AskUserQuestion, TodoWrite
 model: sonnet
+effort: medium
 ---
 
 When this skill is invoked:
@@ -161,7 +162,7 @@ Map the system's category (from systems-index.md) to an engine domain:
 | Dialogue, quests, narrative | Scripting |
 
 **Step 2 — Read engine context (if available):**
-- Read `.claude/docs/technical-preferences.md` to identify the engine and version
+- Read `.claude/docs/technical-preferences.md` if it exists to identify the engine and version. If the file is missing, treat the engine as unconfigured.
 - If engine is configured, read `docs/engine-reference/[engine]/VERSION.md`
 - Read `docs/engine-reference/[engine]/modules/[domain].md` if it exists
 - Read `docs/engine-reference/[engine]/breaking-changes.md` for domain-relevant entries
@@ -286,7 +287,7 @@ If the user declines: Stop with the following message:
 > "Verdict: **BLOCKED** — skeleton creation declined. The design session cannot proceed without the skeleton file, as all subsequent phases use it as the base. Re-run `/design-system [system]` when ready to create the file."
 Do not proceed to Section A.
 
-After writing, update `production/session-state/active.md`:
+After writing, update `production/session-state/<harness>-<session-id>.md`:
 - Use Glob to check if the file exists.
 - If it **does not exist**: use the **Write** tool to create it. Never attempt Edit on a file that may not exist.
 - If it **already exists**: use the **Edit** tool to update the relevant fields.
@@ -354,7 +355,7 @@ Context  ->  Questions  ->  Options  ->  Decision  ->  Draft  ->  Approval  ->  
    - If new (not in registry): flag it as a candidate for registry registration
      (will be handled in Phase 5).
 
-After writing each section, update `production/session-state/active.md` with the
+After writing each section, update `production/session-state/<harness>-<session-id>.md` with the
 completed section name. Use Glob to check if the file exists — use Write to create
 it if absent, Edit to update it if present.
 
@@ -763,7 +764,7 @@ Ask: "May I update the systems index at `design/gdd/systems-index.md`?"
 
 ### 5e: Update Session State
 
-Update `production/session-state/active.md` with:
+Update `production/session-state/<harness>-<session-id>.md` with:
 - Task: [system-name] GDD
 - Status: Complete (or In Review if design-review was run)
 - File: design/gdd/[system-name].md
@@ -818,7 +819,7 @@ orchestrates the overall flow; agents provide expert content.
 
 If the session is interrupted (compaction, crash, new session):
 
-1. Read `production/session-state/active.md` — it records the current system and
+1. Read `production/session-state/<harness>-<session-id>.md` — it records the current system and
    which sections are complete
 2. Read `design/gdd/[system-name].md` — sections with real content are done;
    sections with `[To be designed]` still need work

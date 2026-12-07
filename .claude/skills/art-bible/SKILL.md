@@ -5,6 +5,7 @@ argument-hint: "[--review full|lean|solo]"
 user-invocable: true
 allowed-tools: Read, Glob, Grep, Write, Edit, Task, AskUserQuestion
 model: sonnet
+effort: medium
 ---
 
 ## Phase 0: Parse Arguments and Context Check
@@ -159,6 +160,11 @@ Write the approved section to file.
 - **`art-director`**: Visual style for UI — diegetic vs. screen-space HUD, typography direction (font personality, weight, size hierarchy), iconography style (flat/outlined/illustrated/photorealistic), animation feel for UI elements
 - **`ux-designer`**: UX alignment check — does the visual direction support the interaction patterns this game requires? Flag any conflicts between art direction and readability/accessibility needs.
 
+> **Studio typography default**: Pretendard(SIL OFL 1.1)가 스튜디오 추천 기본 UI/본문
+> 서체다 — `.claude/docs/technical-preferences.md` § Typography 참조. art-director는
+> Pretendard를 출발점으로 삼고, 게임 브랜드·장르가 다른 서체를 요구할 때만 이유를 명시하고
+> 벗어난다. 강제가 아닌 추천이며, 타이포 최종 권한은 Art Bible에 있다.
+
 Collect both. If they conflict (e.g., art-director wants elaborate diegetic UI but ux-designer flags it would reduce combat readability), surface the conflict explicitly with both positions. Do NOT silently resolve — use `AskUserQuestion` to let the user decide.
 
 Write the approved section to file.
@@ -205,7 +211,7 @@ Handle verdict per standard rules in `director-gates.md`. Record the verdict in 
 
 Before presenting next steps, check project state:
 - Does `design/gdd/systems-index.md` exist? → map-systems is done, skip that option
-- Does `.claude/docs/technical-preferences.md` contain a configured engine (not `[TO BE CONFIGURED]`)? → setup-engine is done, skip that option
+- Does `.claude/docs/technical-preferences.md` contain a configured engine (not `[TO BE CONFIGURED]`)? → setup-engine is done, skip that option. Treat a missing file as an unconfigured engine.
 - Does `design/gdd/` contain any `*.md` files? → design-system has been run, skip that option
 - Does `design/gdd/gdd-cross-review-*.md` exist? → review-all-gdds is done
 - Do GDDs exist (check above)? → include /consistency-check option

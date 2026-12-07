@@ -5,6 +5,7 @@ argument-hint: "[system:<name> | level:<name> | character:<name>] [--review full
 user-invocable: true
 allowed-tools: Read, Glob, Grep, Write, Edit, Task, AskUserQuestion
 model: sonnet
+effort: medium
 ---
 
 If no argument is provided, check whether `design/assets/entity-inventory.md` exists:

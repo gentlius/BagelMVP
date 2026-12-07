@@ -5,6 +5,7 @@ argument-hint: "[update | audit | report]"
 user-invocable: true
 allowed-tools: Read, Glob, Grep, Write, Edit, AskUserQuestion
 model: sonnet
+effort: medium
 ---
 
 # Regression Suite

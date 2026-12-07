@@ -5,6 +5,7 @@ argument-hint: "[--review full|lean|solo]"
 user-invocable: true
 allowed-tools: Read, Glob, Grep, Write, Edit, Bash, Task, AskUserQuestion
 model: sonnet
+effort: medium
 agent: prototyper
 isolation: worktree
 ---
@@ -44,7 +45,7 @@ Resolve the review mode:
 See `.claude/docs/director-gates.md` for the full check pattern.
 
 Read the following files to understand the full design intent:
-- `CLAUDE.md` — tech stack and engine
+- `AGENTS.md` — tech stack and engine
 - `design/gdd/game-concept.md` — core fantasy and game pillars
 - `design/gdd/systems-index.md` — MVP systems and their priorities
 - `docs/architecture/architecture.md` — layer structure
@@ -94,7 +95,7 @@ Define in bullet points:
 
 Ask the user to confirm scope before building.
 
-Once confirmed, write a session checkpoint to `production/session-state/active.md`
+Once confirmed, write a session checkpoint to `production/session-state/<harness>-<session-id>.md`
 (create `production/session-state/` if it does not exist). Include: concept name,
 validation question, systems in scope, art quality level, and current phase ("Phase
 4 — Implement"). Update this file at the end of each build day with what was

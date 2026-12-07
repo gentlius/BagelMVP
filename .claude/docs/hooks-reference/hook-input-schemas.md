@@ -1,6 +1,7 @@
 # Hook Input/Output Schemas
 
 This documents the JSON payloads each Claude Code hook receives on stdin for every event type.
+Path values in the JSON examples illustrate the payload format. Hook input contains the path supplied to the tool.
 
 ## PreToolUse
 

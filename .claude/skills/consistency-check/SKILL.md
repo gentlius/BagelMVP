@@ -5,6 +5,7 @@ argument-hint: "[full | since-last-review | entity:<name> | item:<name>]"
 user-invocable: true
 allowed-tools: Read, Glob, Grep, Write, Edit, Bash, AskUserQuestion
 model: sonnet
+effort: high
 ---
 
 # Consistency Check
@@ -278,7 +279,7 @@ Then append the new conflict entries. Never skip logging — a missing file is n
 
 ## Phase 7: Session State and Closing
 
-Silently append to `production/session-state/active.md` (create the file if it does not exist):
+Silently append to `production/session-state/<harness>-<session-id>.md` (create the file if it does not exist):
 
 ```
 <!-- CONSISTENCY-CHECK: [date] | GDDs checked: [N] | Conflicts found: [N] | Report: docs/consistency-report-[date].md -->

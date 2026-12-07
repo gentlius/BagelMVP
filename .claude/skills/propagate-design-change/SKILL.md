@@ -5,6 +5,7 @@ argument-hint: "[path/to/changed-gdd.md]"
 user-invocable: true
 allowed-tools: Read, Glob, Grep, Write, Bash, Task
 model: sonnet
+effort: high
 agent: technical-director
 ---
 

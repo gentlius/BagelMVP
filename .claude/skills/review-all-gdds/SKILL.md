@@ -4,7 +4,8 @@ description: "Holistic cross-GDD consistency and game design review. Reads all s
 argument-hint: "[focus: full | consistency | design-theory | since-last-review]"
 user-invocable: true
 allowed-tools: Read, Glob, Grep, Write, Bash, AskUserQuestion, Task
-model: opus
+model: fable
+effort: high
 ---
 
 # Review All GDDs
@@ -98,12 +99,23 @@ If fewer than 2 system GDDs exist, stop:
 
 ---
 
-### Parallel Execution
+### Execution Mode — `--single-pass` vs `--parallel`
 
-Phase 2 (Consistency) and Phase 3 (Design Theory) are independent — they read
-the same GDD inputs but produce separate reports. Spawn both as parallel Task
-agents simultaneously rather than waiting for Phase 2 to complete before
-starting Phase 3. Collect both results before writing the combined report.
+This skill is Opus-tier. Current Opus/Sonnet tiers are large-context (1M), so an
+MVP's full GDD set (typically 10–15 docs, ~200k tokens) + TR registry +
+technical-preferences fits comfortably in one context. Two execution modes:
+
+**`--single-pass` (default on any large-context tier)** — do Phase 2 and
+Phase 3 sequentially in the main session. Benefits:
+- No prompt-passing overhead (subagents otherwise need GDD paths + TR registry pasted in)
+- Tighter cross-phase inference (Phase 3 can reference Phase 2 findings directly)
+- Simpler — no result collection/merge step
+- Acceptable wall clock (~2x serial, but no subagent setup latency)
+
+**`--parallel`** — spawn Phase 2 and Phase 3 as concurrent Task subagents. Use when:
+- Wall clock matters more than inference depth (sprint deadline)
+- Running on a small-context tier/model (risk of context overflow)
+- GDD set is unusually large (>25 docs)
 
 **When spawning parallel Task agents for Phase 2 and Phase 3, always pass:**
 - The complete list of GDD file paths loaded in Phase 1 (explicit paths, not just counts)
@@ -566,7 +578,7 @@ If any GDDs are flagged for revision, use a second `AskUserQuestion`:
 ### Session State Update
 
 After writing the report (and updating systems index if approved), silently
-append to `production/session-state/active.md`:
+append to `production/session-state/<harness>-<session-id>.md`:
 
     ## Session Extract — /review-all-gdds [date]
     - Verdict: [PASS / CONCERNS / FAIL]
@@ -579,7 +591,7 @@ append to `production/session-state/active.md`:
 
 Use the appropriate line based on the user's response to the write-permission widget in Phase 6.
 
-If `active.md` does not exist, create it with this block as the initial content.
+If this session's checkpoint does not exist, create it with this block as the initial content.
 Confirm in conversation: "Session state updated."
 
 ---

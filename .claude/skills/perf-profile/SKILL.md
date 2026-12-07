@@ -6,6 +6,7 @@ user-invocable: true
 agent: performance-analyst
 allowed-tools: Read, Glob, Grep, Bash
 model: sonnet
+effort: high
 ---
 
 ## Phase 1: Determine Scope
@@ -19,7 +20,7 @@ Read the argument:
 
 ## Phase 2: Load Performance Budgets
 
-Check for existing performance targets in design docs or CLAUDE.md:
+Check for existing performance targets in design docs and `AGENTS.md`. If `.claude/docs/technical-preferences.md` exists, also check its `Performance Budgets` section.
 
 - Target FPS (e.g., 60fps = 16.67ms frame budget)
 - Memory budget (total and per-system)

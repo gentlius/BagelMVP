@@ -5,6 +5,7 @@ argument-hint: "[system-name | --summary | (no arg = full audit)]"
 user-invocable: true
 allowed-tools: Read, Glob, Grep, Write
 model: sonnet
+effort: medium
 agent: producer
 ---
 
@@ -57,45 +58,41 @@ Parse the argument:
 
 ## Phase 2 — Implementation Scan
 
-For each content type found in Phase 1, scan the relevant directories to count
-what has been implemented. Use Glob and Grep to locate files.
+Resolve the project's source directories (Source directories in `.oriens/rules/game-studio/README.md`; if that file is absent, use the paths the user gave and the project's settings, and confirm the location with the user only when the scope is still undetermined) for code. For content, confirm the project folders for scenes, maps, and data from project settings and the engine layout. The two scopes can overlap on disk. Record the inspected paths and coverage separately for code and content.
+
+For each content type found in Phase 1, use Glob to locate candidate files in the content scope and Grep to inspect readable definitions. Check the source directories for supporting implementation only where relevant. Record unresolved, missing, empty, or unreadable scopes as unverified.
 
 **Levels / Areas / Maps:**
-- Glob `assets/**/*.tscn`, `assets/**/*.unity`, `assets/**/*.umap`
-- Glob `src/**/*.tscn`, `src/**/*.unity`
+- Within the content scope, glob the engine's scene or map file types (e.g., `*.tscn`, `*.unity`, `*.umap`)
 - Look for scene files in subdirectories named `levels/`, `areas/`, `maps/`,
   `worlds/`, `stages/`
 - Count unique files that appear to be level/scene definitions (not UI scenes)
 
 **Enemies / Characters / NPCs:**
-- Glob `assets/data/**/enemies/**`, `assets/data/**/characters/**`
-- Glob `src/**/enemies/**`, `src/**/characters/**`
+- Look in the content scope for existing entity data, scenes, and prefab folders
 - Look for `.json`, `.tres`, `.asset`, `.yaml` data files defining entity stats
 - Look for scene/prefab files in character subdirectories
 
 **Items / Equipment / Loot:**
-- Glob `assets/data/**/items/**`, `assets/data/**/equipment/**`,
-  `assets/data/**/loot/**`
+- Look in the content scope for item, equipment, and loot definitions
 - Look for `.json`, `.tres`, `.asset` data files
 
 **Abilities / Skills / Spells:**
-- Glob `assets/data/**/abilities/**`, `assets/data/**/skills/**`,
-  `assets/data/**/spells/**`
+- Look in the content scope for ability, skill, and spell definitions
 - Look for `.json`, `.tres`, `.asset` data files
 
 **Dialogue / Conversations / Cutscenes:**
-- Glob `assets/**/*.dialogue`, `assets/**/*.csv`, `assets/**/*.ink`
-- Grep for dialogue data files in `assets/data/`
+- Look for `.dialogue`, `.csv`, `.ink`, and other project dialogue files in the content scope
 
 **Quests / Missions:**
-- Glob `assets/data/**/quests/**`, `assets/data/**/missions/**`
+- Look in the content scope for quest and mission definitions
 - Look for `.json`, `.yaml` definition files
 
 **Engine-specific notes (acknowledge in the report):**
 - Counts are approximations — the skill cannot perfectly parse every engine
   format or distinguish editor-only files from shipped content
-- Scene files may include both gameplay content and system/UI scenes; the scan
-  counts all matches and notes this caveat
+- Count scene files as implemented content only when the evidence supports their role.
+- For Unreal, report that maps and Blueprints in `Content/` were not text-scanned. File listings can establish candidates. Use editor or other asset-aware evidence to verify their contents.
 
 ---
 
@@ -112,7 +109,8 @@ Produce the gap table:
 - `COMPLETE` — Found ≥ Specified (100%+)
 - `IN PROGRESS` — Found is 50–99% of Specified
 - `EARLY` — Found is 1–49% of Specified
-- `NOT STARTED` — Found is 0
+- `NOT STARTED` — a completed check establishes that Found is 0
+- `UNVERIFIED` — Available evidence cannot establish a found count for the required scope
 
 **Priority flags:**
 Flag a system as `HIGH PRIORITY` in the report if:
@@ -122,8 +120,8 @@ Flag a system as `HIGH PRIORITY` in the report if:
 
 **Summary line:**
 - Total content items specified (sum of all Specified column values)
-- Total content items found (sum of all Found column values)
-- Overall gap percentage: `(Specified - Found) / Specified * 100`
+- Total verified content items found (sum of rows with verified Found counts)
+- For rows with verified counts and a positive specified total, calculate gap percentage as `(Specified - Found) / Specified * 100` over those rows. Report unverified rows and their specified counts separately.
 
 ---
 
@@ -140,9 +138,11 @@ If yes, write the file:
 
 ## Summary
 - **Total specified**: [N] content items across [M] systems
-- **Total found**: [N]
-- **Gap**: [N] items ([X%] unimplemented)
+- **Total verified found**: [N]
+- **Gap in verified rows**: [N items, X% of comparable specified counts, or unverified]
 - **Scope**: [Full audit | System: name]
+- **Code scope**: [paths inspected, coverage, and unverified paths]
+- **Content scope**: [paths inspected, evidence type, and unverified paths]
 
 > Note: Counts are approximations based on file scanning.
 > The audit cannot distinguish shipped content from editor/test assets.

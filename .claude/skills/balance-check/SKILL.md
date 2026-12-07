@@ -5,6 +5,7 @@ argument-hint: "[system-name|path-to-data-file]"
 user-invocable: true
 allowed-tools: Read, Glob, Grep, Write, AskUserQuestion
 model: sonnet
+effort: high
 agent: economy-designer
 ---
 

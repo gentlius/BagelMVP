@@ -1,92 +1,49 @@
 # Setup Requirements
 
-This template requires a few tools to be installed for full functionality.
-All hooks fail gracefully if tools are missing — nothing will break, but
-you'll lose validation features.
+The oriens tool and core agent hook scripts use Python 3.11+ and its standard library.
 
 ## Required
 
 | Tool | Purpose | Install |
 | ---- | ---- | ---- |
 | **Git** | Version control, branch management | [git-scm.com](https://git-scm.com/) |
-| **Claude Code** | AI agent CLI | `npm install -g @anthropic-ai/claude-code` |
+| **Python 3.11+** | Oriens commands, core agent hook scripts, and Git checks | [python.org](https://www.python.org/) |
+| **Claude Code** | AI agent CLI when using the Claude adapter | `npm install -g @anthropic-ai/claude-code` |
 
-## Recommended
+## Shell Tools
 
-| Tool | Used By | Purpose | Install |
-| ---- | ---- | ---- | ---- |
-| **jq** | Hooks (7 of 12) | JSON parsing in commit/push/asset/agent hooks | See below |
-| **Python 3** | Hooks (2 of 12) | JSON validation for data files | [python.org](https://www.python.org/) |
-| **Bash** | All hooks | Shell script execution | Included with Git for Windows |
+- The Claude adapter uses Bash to launch Python hook commands. On Windows, use
+  Git Bash from Git for Windows.
+- `/cross-verify` uses Bash and Awk. Project-owned shell hook examples also use Bash.
+- The hook-input schema examples describe optional `jq` parsing for custom hooks.
 
-### Installing jq
+## Git Hooks 설치 (비공개 배포)
 
-**Windows** (any of these):
-```
-winget install jqlang.jq
-choco install jq
-scoop install jq
-```
+비공개 배포를 마친 뒤 프로젝트 루트에서 Git 훅을 설치한다.
 
-**macOS**:
-```
-brew install jq
+```sh
+python -B .oriens/bin/oriens.py hooks install
 ```
 
-**Linux**:
-```
-sudo apt install jq     # Debian/Ubuntu
-sudo dnf install jq     # Fedora
-sudo pacman -S jq       # Arch
-```
+`pre-commit`은 `check --staged`, `pre-push`는 `check`와 같은 모드로 검사한다.
+CI에서 `python -B .oriens/bin/oriens.py check --ci`를 실행한다. 각 모드에서 팩 검사도 함께 호출된다.
 
-## Platform Notes
+> 새 클론에서도 Git 훅을 설치한다. 하네스 러너가 있는 체크아웃에서 훅이 Python 3.11 이상을 찾지 못하면 커밋 또는 푸시가 실패한다.
 
-### Windows
-- Git for Windows includes **Git Bash**, which provides the `bash` command
-  used by all hooks in `settings.json`
-- Ensure Git Bash is on your PATH (default if installed via the Git installer)
-- Hooks use `bash .claude/hooks/[name].sh` — this works on Windows because
-  Claude Code invokes commands through a shell that can find `bash.exe`
+## Checks in Public Deployments
 
-### macOS / Linux
-- Bash is available natively
-- Install `jq` via your package manager for full hook support
-
-## Git Hooks 설치 (필수)
-
-Claude Code 훅과 별도로, 터미널·IDE에서 직접 커밋할 때도 품질 게이트가 실행되도록
-git hooks를 설치해야 한다.
-
-```bash
-bash tools/hooks/install.sh
-```
-
-설치 내용:
-- `.git/hooks/pre-commit` — GDD 섹션 검증, API contracts, 클래스 캐시, 유령 메서드
-- `.git/hooks/pre-push` — main 브랜치 푸시 시 GUT 테스트 전체 실행
-
-> **새 팀원 온보딩 시**: 저장소 클론 후 이 명령을 반드시 실행해야 한다.
-> Git은 `.git/` 디렉토리를 버전 관리하지 않으므로 자동 설치되지 않는다.
+공개 배포에서는 코어 훅과 프로젝트 러너를 배포 대상에서 제외하고, 공개 범위 검사를 통과한 로컬 훅 등록만 남긴다.
+공개 프로젝트의 루트에서 oriens-core 체크아웃의 러너로 `python -B <oriens-core>/bin/oriens.py check`를 실행한다.
 
 ## Verifying Your Setup
 
 Run these commands to check prerequisites:
 
-```bash
-git --version          # Should show git version
-bash --version         # Should show bash version
-jq --version           # Should show jq version (optional)
-python3 --version      # Should show python version (optional)
+```sh
+git --version
+python --version       # 3.11 or later
+bash --version         # For the Claude adapter or Bash-based workflows
 ```
-
-## What Happens Without Optional Tools
-
-| Missing Tool | Effect |
-| ---- | ---- |
-| **jq** | Commit validation, push protection, asset validation, and agent audit hooks silently skip their checks. Commits and pushes still work. |
-| **Python 3** | JSON data file validation in commit and asset hooks is skipped. Invalid JSON can be committed without warning. |
-| **Both** | All hooks still execute without error (exit 0) but provide no validation. You're flying without safety nets. |
 
 ## Recommended IDE
 
