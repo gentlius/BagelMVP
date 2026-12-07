@@ -61,7 +61,7 @@
 
 - **Framework**: [TO BE CONFIGURED]
 - **Minimum Coverage**: [TO BE CONFIGURED]
-- **Required Tests**: Balance formulas, gameplay systems, networking (if applicable)
+- **Required Tests**: [TO BE CONFIGURED]
 
 ## Forbidden Patterns
 
@@ -72,6 +72,11 @@
 
 <!-- Add approved third-party dependencies here -->
 - [None configured yet — add as dependencies are approved]
+
+<!-- Read by /tech-debt, /story-done, and /cross-verify. -->
+## Project Paths
+
+- **Tech Debt Register**: docs/tech-debt-register.md
 
 ## Architecture Decisions Log
 

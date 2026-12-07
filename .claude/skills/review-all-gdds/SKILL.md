@@ -578,7 +578,7 @@ If any GDDs are flagged for revision, use a second `AskUserQuestion`:
 ### Session State Update
 
 After writing the report (and updating systems index if approved), silently
-append to `production/session-state/<harness>-<session-id>.md`:
+append to `production/session-state/<harness>-<session-id>.md` (create the file with this block if absent):
 
     ## Session Extract — /review-all-gdds [date]
     - Verdict: [PASS / CONCERNS / FAIL]
@@ -591,8 +591,9 @@ append to `production/session-state/<harness>-<session-id>.md`:
 
 Use the appropriate line based on the user's response to the write-permission widget in Phase 6.
 
-If this session's checkpoint does not exist, create it with this block as the initial content.
-Confirm in conversation: "Session state updated."
+When running as a subagent or worker, skip this checkpoint write and return its content in your final response.
+
+If you wrote to the checkpoint, confirm: "Session state updated."
 
 ---
 

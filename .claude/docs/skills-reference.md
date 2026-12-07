@@ -1,6 +1,6 @@
 # Available Skills (Slash Commands)
 
-73 slash commands organized by phase. Type `/` in Claude Code to access any of them.
+75 slash commands organized by phase. Type `/` in Claude Code to access any of them.
 
 ## Onboarding & Navigation
 
@@ -66,6 +66,7 @@
 |---------|---------|
 | `/design-review` | Review a game design document for completeness and consistency |
 | `/code-review` | Architectural code review for a file or changeset |
+| `/cross-verify` | Use two independent model audits to assess high-stakes changes and identify risks that need new deterministic checks |
 | `/balance-check` | Analyze game balance data, formulas, and config — flag outliers |
 | `/content-audit` | Audit GDD-specified content counts against implemented content |
 | `/scope-check` | Analyze feature or sprint scope against original plan, flag scope creep |
@@ -89,6 +90,7 @@
 | `/test-flakiness` | Detect non-deterministic (flaky) tests from CI run logs |
 | `/skill-test` | Run structural checks with `static [name]` or `static all` |
 | `/skill-improve` | Improve a skill using a test-fix-retest loop — diagnose, propose fix, rewrite, verify |
+| `/studio-promote` | Evaluate project-owned harness assets against studio promotion criteria and propose candidates for oriens-core |
 
 ## Production
 

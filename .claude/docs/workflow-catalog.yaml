@@ -121,6 +121,7 @@ phases:
         required: true
         repeatable: true
         artifact:
+          # /help also matches docs/architecture/[0-9]*.md for this step and counts a file whose name starts with a digit only when it contains an ADR.
           glob: "docs/architecture/adr-*.md"
           min_count: 3
         description: "Document key technical decisions as ADRs. Minimum 3 Foundation-layer ADRs required."

@@ -98,8 +98,13 @@ Ask the user to confirm scope before building.
 Once confirmed, write a session checkpoint to `production/session-state/<harness>-<session-id>.md`
 (create `production/session-state/` if it does not exist). Include: concept name,
 validation question, systems in scope, art quality level, and current phase ("Phase
-4 — Implement"). Update this file at the end of each build day with what was
-completed. This is the primary recovery mechanism if the session ends mid-slice —
+4 — Implement").
+When running as a subagent or worker, skip this checkpoint write and return its content in your final response.
+
+Update this file at the end of each build day with what was completed.
+When running as a subagent or worker, skip this checkpoint write and return its content in your final response.
+
+This is the primary recovery mechanism if the session ends mid-slice —
 multi-week Engine builds will span many sessions.
 
 ---

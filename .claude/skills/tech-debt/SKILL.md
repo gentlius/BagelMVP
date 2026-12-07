@@ -14,10 +14,12 @@ Determine the mode from the argument:
 
 - `scan` — Scan the codebase for tech debt indicators
 - `add` — Add a new tech debt entry manually
-- `prioritize` — Re-prioritize the existing debt register
+- `prioritize` — Re-prioritize recorded debt
 - `report` — Generate a summary report of current debt status
 
 If no subcommand is provided, output usage and stop. Verdict: **FAIL** — missing required subcommand.
+
+Resolve the tech debt register (the `Tech Debt Register` path in `.claude/docs/technical-preferences.md`; `docs/tech-debt-register.md` if that file or line is absent or still a placeholder). Treat a value beginning with `[TO BE CONFIGURED]` as a placeholder. Show the resolved path in write approval prompts.
 
 ---
 
@@ -44,9 +46,9 @@ Categorize each finding:
 
 Present the findings to the user.
 
-Ask: "May I write these findings to `docs/tech-debt-register.md`?"
+Ask "May I write these findings to the tech debt register (`<resolved path>`)?"
 
-If yes, update the register (append new entries, do not overwrite existing ones). Verdict: **COMPLETE** — scan findings written to register.
+If yes, append new rows using Debt Register Format and set `Source` to `tech-debt`. Verdict: **COMPLETE** — scan findings saved.
 
 If no, stop here. Verdict: **BLOCKED** — user declined write.
 
@@ -76,9 +78,9 @@ Then use `AskUserQuestion` to collect the **estimated fix effort**:
 
 Present the complete new entry to the user.
 
-Ask: "May I append this entry to `docs/tech-debt-register.md`?"
+Ask "May I append this entry to the tech debt register (`<resolved path>`)?"
 
-If yes, append the entry. Verdict: **COMPLETE** — entry added to register.
+If yes, append a row using Debt Register Format and set `Source` to `tech-debt`. Verdict: **COMPLETE** — entry saved.
 
 If no, stop here. Verdict: **BLOCKED** — user declined write.
 
@@ -86,17 +88,20 @@ If no, stop here. Verdict: **BLOCKED** — user declined write.
 
 ## Phase 2C: Prioritize Mode
 
-Read the debt register at `docs/tech-debt-register.md`.
+Read the tech debt register, including both legacy formats described below.
 
-Score each item by: `(impact_if_unfixed × frequency_of_encounter) / fix_effort`
+Treat missing values in legacy bullets and blank values in legacy table rows as `TBD`. Use any values the user provides and leave unknown values as `TBD`.
 
-Re-sort the register by priority score and recommend which items to include in the next sprint.
+Score items with known `Effort` and `Impact` using `(impact_if_unfixed × frequency_of_encounter) / fix_effort`. Sort the scored items by priority score and recommend which to include in the next sprint. Leave `Priority` as `TBD` for each item with `TBD` in `Effort` or `Impact` and show it in a separate **Unscored** group.
 
-Present the re-prioritized register to the user.
+Present the re-prioritized register and ask the user for the missing `Effort` and `Impact` values. Apply any values supplied and update the proposed priorities before asking for write approval.
 
-Ask: "May I write the re-prioritized register back to `docs/tech-debt-register.md`?"
+Choose the approval prompt based on the entries found.
 
-If yes, write the updated file. Verdict: **COMPLETE** — register re-prioritized and saved.
+- With legacy entries, ask "May I save these priorities to the tech debt register (`<resolved path>`) and migrate the legacy entries into the new table?"
+- With current entries only, ask "May I save these priorities to the tech debt register (`<resolved path>`)?"
+
+If yes, write the reprioritized entries in a single table using Debt Register Format. Keep existing IDs and assign each migrated bullet the next ID after the highest ID across both table formats and any IDs already assigned during migration. For legacy table rows, fill the missing `Source` with `TBD`. For legacy bullets, take `Added` from the date and `Source` from the tracked path. Keep the story title and deviation together in `Description`. Keep known values and apply the format defaults to missing fields. Verdict: **COMPLETE** — register re-prioritized and saved.
 
 If no, stop here. Verdict: **BLOCKED** — user declined write.
 
@@ -104,10 +109,10 @@ If no, stop here. Verdict: **BLOCKED** — user declined write.
 
 ## Phase 2D: Report Mode
 
-Read the debt register. Generate summary statistics:
+Read the tech debt register, including both legacy formats described below. Include all entries in the summary statistics:
 
 - Total items by category
-- Total estimated fix effort
+- Total estimated fix effort from known `Effort` values, with a separate count of entries whose effort is `TBD` (including blank legacy effort values)
 - Items added vs resolved since last report
 - Trending direction (growing / stable / shrinking)
 
@@ -124,15 +129,37 @@ Output the report to the user. This mode is read-only — no files are written. 
 
 ### Debt Register Format
 
-```markdown
-## Technical Debt Register
-Last updated: [Date]
-Total items: [N] | Estimated total effort: [T-shirt sizes summed]
+Use one current-format table. Use the heading `# Tech Debt Register` when initializing the register or rewriting it in `prioritize`.
 
-| ID | Category | Description | Files | Effort | Impact | Priority | Added | Sprint |
-|----|----------|-------------|-------|--------|--------|----------|-------|--------|
-| TD-001 | [Cat] | [Description] | [files] | [S/M/L/XL] | [Low/Med/High/Critical] | [Score] | [Date] | [Sprint to fix or "Backlog"] |
+```markdown
+| ID | Category | Description | Files | Effort | Impact | Priority | Added | Sprint | Source |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 ```
+
+- Use the next ID after the highest `TD-<number>` anywhere in the register, including the legacy table. Pad to at least three digits and start at `TD-001` if there are no IDs.
+- Use `YYYY-MM-DD` for `Added` and default `Sprint` to `Backlog`.
+- Use the path of the evidence that produced the entry as `Source`. For `scan` and `add`, use `tech-debt`.
+- Use `TBD` for unknown values. Escape pipes inside cells as `\|`.
+- If the file is absent, empty, or contains only whitespace, write the heading `# Tech Debt Register`, a blank line, the table header, and the separator, then add the new rows.
+- If the current table header is present, insert the new rows immediately after that table’s last row, before any following content. If the table has no data rows, insert them immediately after the separator.
+- If a nonblank file has no current table header, add one blank line at the end, then write the current table header, separator, and new rows.
+- Preserve legacy entries as written when adding rows.
+
+### Legacy Formats
+
+Read the nine-column table without `Source`, including under the old heading `## Technical Debt Register`.
+
+```markdown
+| ID | Category | Description | Files | Effort | Impact | Priority | Added | Sprint |
+```
+
+Also read the bullets written by older versions of `/story-done`.
+
+```markdown
+- **<date>** (<story title>): <deviation> — tracked from <path>
+```
+
+Include both legacy formats alongside current rows in `report` and `prioritize`.
 
 ### Rules
 - Tech debt is not inherently bad — it is a tool. The register tracks conscious decisions.

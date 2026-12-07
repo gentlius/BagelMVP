@@ -166,7 +166,7 @@ Map the system's category (from systems-index.md) to an engine domain:
 - If engine is configured, read `docs/engine-reference/[engine]/VERSION.md`
 - Read `docs/engine-reference/[engine]/modules/[domain].md` if it exists
 - Read `docs/engine-reference/[engine]/breaking-changes.md` for domain-relevant entries
-- Glob `docs/architecture/adr-*.md` and read any ADRs whose domain matches
+- Glob `docs/architecture/adr-*.md` and `docs/architecture/[0-9]*.md`. Use the contents to identify ADRs among files whose names start with a digit, then read any ADRs whose domain matches
   (check the Engine Compatibility table's "Domain" field)
 
 **Step 3 — Present the Feasibility Brief:**
@@ -297,6 +297,8 @@ File content:
 - Current section: Starting (skeleton created)
 - File: design/gdd/[system-name].md
 
+When running as a subagent or worker, skip this checkpoint write and return its content in your final response.
+
 ---
 
 ## 4. Section-by-Section Design
@@ -358,6 +360,7 @@ Context  ->  Questions  ->  Options  ->  Decision  ->  Draft  ->  Approval  ->  
 After writing each section, update `production/session-state/<harness>-<session-id>.md` with the
 completed section name. Use Glob to check if the file exists — use Write to create
 it if absent, Edit to update it if present.
+When running as a subagent or worker, skip this checkpoint write and return its content in your final response.
 
 ### Section-Specific Guidance
 
@@ -371,7 +374,7 @@ Each section has unique design considerations and may benefit from specialist ag
 
 **Derive recommended options before building the widget**: Read the system's category and layer from the systems index (already in context from Phase 2), then determine the recommended option for each tab:
 - **Framing tab**: Foundation/Infrastructure layer → `[A]` recommended. Player-facing categories (Combat, UI, Dialogue, Character, Animation, Visual Effects, Audio) → `[C] Both` recommended.
-- **ADR ref tab**: Glob `docs/architecture/adr-*.md` and grep for the system name in the GDD Requirements section of any ADR. If a matching ADR is found → `[A] Yes — cite the ADR` recommended. If none found → `[B] No` recommended.
+- **ADR ref tab**: Glob `docs/architecture/adr-*.md` and `docs/architecture/[0-9]*.md`. Use the contents to identify ADRs among files whose names start with a digit, then grep for the system name in the GDD Requirements section of those ADRs. If a matching ADR is found → `[A] Yes — cite the ADR` recommended. If none found → `[B] No` recommended.
 - **Fantasy tab**: Foundation/Infrastructure layer → `[B] No` recommended. All other categories → `[A] Yes` recommended.
 
 Append `(Recommended)` to the appropriate option text in each tab.
@@ -771,6 +774,8 @@ Update `production/session-state/<harness>-<session-id>.md` with:
 - Sections: All 8 written
 - Next: [suggest next system from design order]
 
+When running as a subagent or worker, skip this checkpoint write and return its content in your final response.
+
 ### 5f: Suggest Next Steps
 
 Use `AskUserQuestion`:
@@ -817,16 +822,15 @@ orchestrates the overall flow; agents provide expert content.
 
 ## 7. Recovery & Resume
 
-If the session is interrupted (compaction, crash, new session):
+- After compaction in the same session, read your checkpoint at
+  `production/session-state/<harness>-<session-id>.md` for the current system and completed sections.
+- In a new session, including after a crash, read a prior checkpoint only if the user or coordinator
+  explicitly gives you its path. Without a handoff, use the existing GDD to find progress. Record new
+  progress in the current session's checkpoint.
+  When running as a subagent or worker, skip this checkpoint write and return its content in your final response.
 
-1. Read `production/session-state/<harness>-<session-id>.md` — it records the current system and
-   which sections are complete
-2. Read `design/gdd/[system-name].md` — sections with real content are done;
-   sections with `[To be designed]` still need work
-3. Resume from the next incomplete section — no need to re-discuss completed ones
-
-This is why incremental writing matters: every approved section survives any
-disruption.
+Read `design/gdd/[system-name].md` and resume from the next section marked `[To be designed]`.
+Sections with approved content are already complete.
 
 ---
 
@@ -842,7 +846,8 @@ This skill follows the collaborative design principle at every step:
    - Phase 5: "Run design review? Update systems index? What's next?"
 3. **"May I write to [filepath]?"** before the skeleton and before each section write
 4. **Incremental writing**: Each section is written to file immediately after approval
-5. **Session state updates**: After every section write
+5. **Session state updates**: Follow the checkpoint instructions after every section write.
+   When running as a subagent or worker, skip this checkpoint write and return its content in your final response.
 6. **Cross-referencing**: Every section checks existing GDDs for conflicts
 7. **Specialist routing**: Complex sections get expert agent input, presented to
    the user for decision — never written silently

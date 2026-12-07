@@ -37,7 +37,7 @@ Search for ADR references in, in priority order:
 2. Header comments at the top of the implementation files
 3. Commit messages referencing these files (`git log --oneline -- [file]`)
 
-Look for references such as `ADR-0001` or `docs/architecture/adr-0001-[slug].md`. Use the ADR files (`docs/architecture/adr-*.md`) as the index. Follow an explicit legacy file reference if it still resolves.
+Look for references such as `ADR-0001` or `docs/architecture/adr-0001-[slug].md`. Use ADRs from `docs/architecture/adr-*.md` and `docs/architecture/[0-9]*.md` as the index. Use the contents to identify ADRs among files whose names start with a digit. Follow an explicit legacy file reference if it still resolves.
 
 If no ADR references found, note: "No ADR references found — ADR compliance check skipped. For full ADR compliance review, provide the story path: `/code-review [files] [story-path]`."
 

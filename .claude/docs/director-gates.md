@@ -117,8 +117,8 @@ After a gate resolves, record the verdict in the relevant document's status head
 > **[Director] Review ([GATE-ID])**: APPROVED [date] / CONCERNS (accepted) [date] / REVISED [date]
 ```
 
-For phase gates, record in `docs/architecture/architecture.md` or
-`production/session-state/active.md` as appropriate.
+Record phase gate verdicts in the `/gate-check` report under `production/gate-checks/`
+from the first phase gate onward so later phases can refer to them.
 
 ---
 

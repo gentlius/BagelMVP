@@ -254,7 +254,10 @@ Present this plan to the user before building. Get confirmation before proceedin
 Once confirmed, write a session checkpoint to `production/session-state/<harness>-<session-id>.md`
 (create `production/session-state/` if it does not exist). Include: concept name,
 hypothesis, path chosen, scope bullet points, and current phase ("Phase 5 —
-Implement"). This lets the next session resume without starting over if the session
+Implement").
+When running as a subagent or worker, skip this checkpoint write and return its content in your final response.
+
+This lets the next session resume without starting over if the session
 ends mid-build — especially important for multi-day Engine path work.
 
 ---
@@ -534,6 +537,7 @@ gate implications. Hard cap: ~4 hours.
    - What to do next (add to current sprint / investigate further / abandon the idea)
 
 7. **Update `production/session-state/<harness>-<session-id>.md`** to clear the spike and return to the current sprint state.
+   When running as a subagent or worker, skip this checkpoint write and return its content in your final response.
 
 **No CD gate. No phase gate. No PROCEED/PIVOT/KILL.** Spike results inform decisions; they don't make them. The developer decides whether to add the mechanic/approach to the sprint backlog based on what the spike revealed.
 

@@ -42,14 +42,14 @@ domain lead) should delegate to specialists.
 | `world-builder` | World/lore design | Sonnet | World rules, faction design, history, geography |
 | `qa-tester` | Test execution | Haiku | Writing test cases, bug reports, test checklists |
 | `performance-analyst` | Performance | Sonnet | Profiling, optimization recs, memory analysis |
-| `devops-engineer` | Build/deploy | Haiku | CI/CD, build scripts, version control workflow |
+| `devops-engineer` | Build/deploy | Sonnet | CI/CD, build scripts, version control workflow |
 | `analytics-engineer` | Telemetry | Sonnet | Event tracking, dashboards, A/B test design |
 | `ux-designer` | UX flows | Sonnet | User flows, wireframes, accessibility, input handling |
 | `prototyper` | Rapid prototyping | Sonnet | Throwaway prototypes, mechanic testing, feasibility validation |
 | `security-engineer` | Security | Sonnet | Anti-cheat, exploit prevention, save encryption, network security |
 | `accessibility-specialist` | Accessibility | Haiku | WCAG compliance, colorblind modes, remapping, text scaling |
 | `live-ops-designer` | Live operations | Sonnet | Seasons, events, battle passes, retention, live economy |
-| `community-manager` | Community | Haiku | Patch notes, player feedback, crisis comms, community health |
+| `community-manager` | Community | Sonnet | Patch notes, player feedback, crisis comms, community health |
 
 ## Engine-Specific Agents (use the set matching your engine)
 

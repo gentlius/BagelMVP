@@ -257,6 +257,8 @@ After writing, create `production/session-state/<harness>-<session-id>.md` if it
 - File: design/gdd/systems-index.md
 - Next: Design individual system GDDs
 
+When running as a subagent or worker, skip this checkpoint write and return its content in your final response.
+
 **Verdict: COMPLETE** — systems index written to `design/gdd/systems-index.md`.
 If the user declined: **Verdict: BLOCKED** — user did not approve the write.
 
@@ -342,6 +344,7 @@ This skill follows the collaborative design principle at every phase:
    incremental section writing, cross-referencing, design review, and index updates
 6. **Session state updates**: Write to `production/session-state/<harness>-<session-id>.md` after
    each milestone (index created, system designed, priorities changed)
+   When running as a subagent or worker, skip this checkpoint write and return its content in your final response.
 
 **Never** auto-generate the full systems list and write it without review.
 **Never** start designing a system without user confirmation.

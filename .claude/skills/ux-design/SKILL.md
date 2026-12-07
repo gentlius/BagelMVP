@@ -402,6 +402,8 @@ After writing the skeleton, update `production/session-state/<harness>-<session-
 - Current section: Starting (skeleton created)
 - File: design/ux/[filename].md
 
+When running as a subagent or worker, skip this checkpoint write and return its content in your final response.
+
 ---
 
 ## 4. Section-by-Section Authoring
@@ -430,6 +432,7 @@ Context  ->  Questions  ->  Options  ->  Decision  ->  Draft  ->  Approval  ->  
    Once confirmed, use `Edit` to replace the `[To be designed]` placeholder with approved content.
 
 After writing each section, update `production/session-state/<harness>-<session-id>.md`.
+When running as a subagent or worker, skip this checkpoint write and return its content in your final response.
 
 ---
 
@@ -889,6 +892,8 @@ Update `production/session-state/<harness>-<session-id>.md` with:
 - Sections: All written
 - Next: [suggestion]
 
+When running as a subagent or worker, skip this checkpoint write and return its content in your final response.
+
 ### 6b: Suggest Next Step
 
 Before presenting options, state clearly:
@@ -917,16 +922,15 @@ this spec. Do not edit those files without asking — just name them.
 
 ## 7. Recovery & Resume
 
-If the session is interrupted (compaction, crash, new session):
+- After compaction in the same session, read your checkpoint at
+  `production/session-state/<harness>-<session-id>.md` for the current screen and completed sections.
+- In a new session, including after a crash, read a prior checkpoint only if the user or coordinator
+  explicitly gives you its path. Without a handoff, use the existing UX spec to find progress. Record
+  new progress in the current session's checkpoint.
+  When running as a subagent or worker, skip this checkpoint write and return its content in your final response.
 
-1. Read `production/session-state/<harness>-<session-id>.md` — it records the current screen
-   and which sections are complete.
-2. Read `design/ux/[filename].md` — sections with real content are done;
-   sections with `[To be designed]` still need work.
-3. Resume from the next incomplete section — no need to re-discuss completed ones.
-
-This is why incremental writing matters: every approved section survives any
-disruption.
+Read `design/ux/[filename].md` and resume from the next section marked `[To be designed]`.
+Sections with approved content are already complete.
 
 ---
 
@@ -964,7 +968,8 @@ This skill follows the collaborative design principle at every step:
    - Phase 5: "Run cross-reference check? What's next?"
 3. **"May I write to [filepath]?"** before the skeleton and before each section write
 4. **Incremental writing**: Each section is written to file immediately after approval
-5. **Session state updates**: After every section write
+5. **Session state updates**: Follow the checkpoint instructions after every section write.
+   When running as a subagent or worker, skip this checkpoint write and return its content in your final response.
 
 **Aesthetic deference**: When layout or visual choices come down to personal taste,
 present the options and ask. Do not select a layout because it is "standard" — always

@@ -26,7 +26,7 @@ status. Re-run whenever new ADRs are accepted or existing ADRs are revised.
 ## 1. Load All Inputs
 
 ### ADRs
-- Glob `docs/architecture/adr-*.md` and read every file
+- Glob `docs/architecture/adr-*.md` and `docs/architecture/[0-9]*.md` and read the candidates. Use the contents to identify ADRs among files whose names start with a digit.
 - Filter to only Accepted ADRs (Status: Accepted) — skip Proposed, Deprecated,
   Superseded
 - Note the ADR number and title for every rule sourced

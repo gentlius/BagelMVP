@@ -120,13 +120,13 @@ Before doing anything else, establish the engine environment:
 
 Find ADRs directly in `docs/architecture/`. Take the numeric IDs from ADR files named `adr-NNNN-*.md`, including older prefixed names with a different number width. Include legacy `NNN-*.md` files when their contents identify them as ADRs (for example, an ADR heading and a decision record). Exclude architecture overviews, control manifests, and reviews. Choose one more than the highest ID, or `0001` when there are no ADRs, and zero-pad to four digits. Write `docs/architecture/adr-[NNNN]-[slug].md` using a lowercase slug. Before writing, recheck the available number and path. If the approved path is no longer available or no four-digit next number exists, stop and confirm the destination with the user.
 
-The ADR files are the index. Recommend renaming legacy ADRs to `adr-0NNN-*.md` and updating their references so readers that look for `adr-*.md` can find them.
+The ADR files are the index.
 
 ---
 
 ## 3. Gather context
 
-Read related code, existing ADR files in `docs/architecture/adr-*.md`, and relevant GDDs from `design/gdd/`. Follow any explicit legacy ADR references that still resolve.
+Find related ADRs using `docs/architecture/adr-*.md` and `docs/architecture/[0-9]*.md`. Use the contents to identify ADRs among files whose names start with a digit. Read the related ADRs, code, and GDDs from `design/gdd/`. Follow any explicit legacy ADR references that still resolve.
 
 ### 3a: Architecture Registry Check (BLOCKING gate)
 

@@ -17,6 +17,6 @@ This tree illustrates document locations. Game code uses the project's source di
 ├── tools/                       # Build and pipeline tools (ci, build, asset-pipeline)
 ├── prototypes/                  # Throwaway prototypes (isolated from production code)
 └── production/                  # Production management (sprints, milestones, releases)
-    ├── session-state/           # Ephemeral session state (active.md — gitignored)
+    ├── session-state/           # Per-session state (<agent>-<session>.md, gitignored)
     └── session-logs/            # Session audit trail (gitignored)
 ```

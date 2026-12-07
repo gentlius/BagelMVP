@@ -285,6 +285,8 @@ Silently append to `production/session-state/<harness>-<session-id>.md` (create 
 <!-- CONSISTENCY-CHECK: [date] | GDDs checked: [N] | Conflicts found: [N] | Report: docs/consistency-report-[date].md -->
 ```
 
+When running as a subagent or worker, skip this checkpoint write and return its content in your final response.
+
 Then close with an `AskUserQuestion` widget:
 
 - **Prompt**: "Consistency check complete — [N] conflicts found. What next?"

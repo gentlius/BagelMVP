@@ -34,13 +34,14 @@ and Pre-Production.
 
 ### Phase 1a — L0: Summary Scan (fast, low tokens)
 
-Before reading any full document, use Grep to extract `## Summary` sections
-from all GDDs and ADRs:
+Before reading any full document, use Grep to extract `## Summary` sections.
+For GDDs, use:
 
 ```
 Grep pattern="## Summary" glob="design/gdd/*.md" output_mode="content" -A 4
-Grep pattern="## Summary" glob="docs/architecture/adr-*.md" output_mode="content" -A 3
 ```
+
+For ADRs, run the summary search separately over `docs/architecture/adr-*.md` and `docs/architecture/[0-9]*.md`, with three lines of context after each heading. Use the contents to identify ADRs among files whose names start with a digit.
 
 For `single-gdd [path]` mode: use the target GDD's summary to identify which
 ADRs reference the same system (Grep ADRs for the system name), then full-read
@@ -584,7 +585,7 @@ append when it already exists.
 ### Session State Update
 
 After writing all approved files, silently append to
-`production/session-state/<harness>-<session-id>.md`:
+`production/session-state/<harness>-<session-id>.md` (create the file with this block if absent):
 
     ## Session Extract — /architecture-review [date]
     - Verdict: [PASS / CONCERNS / FAIL]
@@ -594,8 +595,9 @@ After writing all approved files, silently append to
     - Top ADR gaps: [top 3 gap titles from the report, or "None"]
     - Report: docs/architecture/architecture-review-[date].md
 
-If this session's checkpoint does not exist, create it with this block as the initial content.
-Confirm in conversation: "Session state updated."
+When running as a subagent or worker, skip this checkpoint write and return its content in your final response.
+
+If you wrote to the checkpoint, confirm: "Session state updated."
 
 The traceability index format:
 

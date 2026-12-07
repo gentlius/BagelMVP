@@ -42,7 +42,7 @@
 
 ### Architecture Documentation
 - **Status**: [X%] complete
-- **ADRs Found**: [N] files matching `docs/architecture/adr-*.md`
+- **ADRs Found**: [N] ADRs from `docs/architecture/adr-*.md` and `docs/architecture/[0-9]*.md`. Confirm each file whose name starts with a digit contains an ADR before counting it.
 - **Coverage**:
   - ✅ [Decision area 1] — documented
   - ⚠️  [Decision area 2] — undocumented but implemented
