@@ -1,242 +1,15 @@
 {
   "core": {
-    "commit": "ee4ce83668d073d2e28e74115a98e0bee25bf1b2"
+    "commit": "ddc808764008bff083c565116eef9127d06164db"
   },
   "files": {
-    ".claude/agents/accessibility-specialist.md": {
-      "adapter": "claude",
-      "from": "packs/game-studio/roles/accessibility-specialist.md",
-      "sha256": "15d36d98f455fc9151313703c21ae0a11303cb6f8d477da264ca63793334e4ae"
-    },
-    ".claude/agents/ai-programmer.md": {
-      "adapter": "claude",
-      "from": "packs/game-studio/roles/ai-programmer.md",
-      "sha256": "44710c1cb2a6938ccc4611bb379dff017dd70cf5539b402f070ca4633b72e658"
-    },
-    ".claude/agents/analytics-engineer.md": {
-      "adapter": "claude",
-      "from": "packs/game-studio/roles/analytics-engineer.md",
-      "sha256": "3145b1e093f7934bd0c9ac9facb466189167d49d8214e394ddc47caa9860df86"
-    },
-    ".claude/agents/art-director.md": {
-      "adapter": "claude",
-      "from": "packs/game-studio/roles/art-director.md",
-      "sha256": "e760e2d6936c0f0908aa8905ec33c1122d18221b8b3961f53b9028ad7bc89da8"
-    },
-    ".claude/agents/audio-director.md": {
-      "adapter": "claude",
-      "from": "packs/game-studio/roles/audio-director.md",
-      "sha256": "c5b54ad303901b48656168cf8b4c00f86abac8c556a246d4c48bd6d53676dd58"
-    },
-    ".claude/agents/community-manager.md": {
-      "adapter": "claude",
-      "from": "packs/game-studio/roles/community-manager.md",
-      "sha256": "d7b952f1e1beeb21d6f2cbb214e09cbe470b7818587d20172b35f1d963a6153a"
-    },
-    ".claude/agents/creative-director.md": {
-      "adapter": "claude",
-      "from": "packs/game-studio/roles/creative-director.md",
-      "sha256": "c0abd0dfb3a04a0f59cb86d8e41943db7fff3b9d39182f2a0b989dee44b0e993"
-    },
-    ".claude/agents/devops-engineer.md": {
-      "adapter": "claude",
-      "from": "packs/game-studio/roles/devops-engineer.md",
-      "sha256": "6f9149c2f58977be94f4575fc0bb2ce21697512d201202435d1a2252f3df603e"
-    },
-    ".claude/agents/economy-designer.md": {
-      "adapter": "claude",
-      "from": "packs/game-studio/roles/economy-designer.md",
-      "sha256": "1f1e6611c71af04d5c580f68520f2361bb24da957f104dca25597f98a6e40847"
-    },
-    ".claude/agents/engine-programmer.md": {
-      "adapter": "claude",
-      "from": "packs/game-studio/roles/engine-programmer.md",
-      "sha256": "b2f075a1d290bc364492545859a2d018e109a92c1328844f54a2a788c8cad39e"
-    },
-    ".claude/agents/game-designer.md": {
-      "adapter": "claude",
-      "from": "packs/game-studio/roles/game-designer.md",
-      "sha256": "b1b5a053ecb182abe85ce566d447033829917319dbff07e947575dd1d3f081ce"
-    },
-    ".claude/agents/gameplay-programmer.md": {
-      "adapter": "claude",
-      "from": "packs/game-studio/roles/gameplay-programmer.md",
-      "sha256": "647e9b68d39f870a291e497471655e8c536cb7b3ea445cadb23db2a0e744a542"
-    },
-    ".claude/agents/html5-specialist.md": {
-      "adapter": "claude",
-      "from": "packs/game-studio/roles/html5-specialist.md",
-      "sha256": "50b79588ecdffddcab6fb5a5c228f5f9ab033044b41602cbca0f0be623371d6e"
-    },
-    ".claude/agents/lead-programmer.md": {
-      "adapter": "claude",
-      "from": "packs/game-studio/roles/lead-programmer.md",
-      "sha256": "74f104d36926428f2ede23e4cc13e22713fbbed3398613929a755364207aed73"
-    },
-    ".claude/agents/level-designer.md": {
-      "adapter": "claude",
-      "from": "packs/game-studio/roles/level-designer.md",
-      "sha256": "134df348aaedc7f3f802a907a4222f4aa93f96272eb2855162a496f988d6837f"
-    },
-    ".claude/agents/live-ops-designer.md": {
-      "adapter": "claude",
-      "from": "packs/game-studio/roles/live-ops-designer.md",
-      "sha256": "565ff9e10b432c5f5ace8d0e69ba96c92ba4891023bb7e078e427c7fa4548c6a"
-    },
-    ".claude/agents/localization-lead.md": {
-      "adapter": "claude",
-      "from": "packs/game-studio/roles/localization-lead.md",
-      "sha256": "a6cc3293d88e902dca60607edf38df9c25adfb5e305a13a62230069d0e06f5a6"
-    },
-    ".claude/agents/narrative-director.md": {
-      "adapter": "claude",
-      "from": "packs/game-studio/roles/narrative-director.md",
-      "sha256": "ae3d3aeb50ca8253365fb831dda23b08fc5f6970f247257e6c14bc8f3f42180c"
-    },
-    ".claude/agents/network-programmer.md": {
-      "adapter": "claude",
-      "from": "packs/game-studio/roles/network-programmer.md",
-      "sha256": "103df1a759ead2068a42385825badad9fc7d6ee59a97e417823183b6217451b9"
-    },
-    ".claude/agents/performance-analyst.md": {
-      "adapter": "claude",
-      "from": "packs/game-studio/roles/performance-analyst.md",
-      "sha256": "8ce0bd3340b1093924ff1326f07748a103cbc65eb7ee18c0bb6ecca72d72de17"
-    },
-    ".claude/agents/pixijs-specialist.md": {
-      "adapter": "claude",
-      "from": "packs/game-studio/roles/pixijs-specialist.md",
-      "sha256": "fd8207877bb5b3985d99fb4b4f5af5bc153e53bf988a9aa92cd230e9a235290d"
-    },
-    ".claude/agents/playwright-e2e-specialist.md": {
-      "adapter": "claude",
-      "from": "packs/game-studio/roles/playwright-e2e-specialist.md",
-      "sha256": "f6462bb1c1a3baf35c46c7962a08ef3ade61b1e589156185bed54e9c20ee6620"
-    },
-    ".claude/agents/producer.md": {
-      "adapter": "claude",
-      "from": "packs/game-studio/roles/producer.md",
-      "sha256": "da857fe221f1bedec88b41a58b55d7ae088f8e9e52d589d9e8b15e5a44641032"
-    },
-    ".claude/agents/prototyper.md": {
-      "adapter": "claude",
-      "from": "packs/game-studio/roles/prototyper.md",
-      "sha256": "2cad71d0d6a574f7969de6b6c4f1650477500950c984a92911e9452e422bbc3f"
-    },
-    ".claude/agents/qa-lead.md": {
-      "adapter": "claude",
-      "from": "packs/game-studio/roles/qa-lead.md",
-      "sha256": "081115b1ddd5e4f70cd6267e6af66e02e1a87ce67aa8171c4e363e17a17e081c"
-    },
-    ".claude/agents/qa-tester.md": {
-      "adapter": "claude",
-      "from": "packs/game-studio/roles/qa-tester.md",
-      "sha256": "0dc8443540ae451f7707aa0bcb83569258e724c5c52df03982d357905f5e3ada"
-    },
-    ".claude/agents/release-manager.md": {
-      "adapter": "claude",
-      "from": "packs/game-studio/roles/release-manager.md",
-      "sha256": "16de7dbc67638d3a101c622d21fcffb80533ae857ffe12f7931a3e4e305014a4"
-    },
-    ".claude/agents/security-engineer.md": {
-      "adapter": "claude",
-      "from": "packs/game-studio/roles/security-engineer.md",
-      "sha256": "92e24812b342e6b2af3739d636d38faf4306654e3418e810bda41679386289bc"
-    },
-    ".claude/agents/sound-designer.md": {
-      "adapter": "claude",
-      "from": "packs/game-studio/roles/sound-designer.md",
-      "sha256": "2e422d8d3c089c28bdc5d6a2ac79ea20164cfaea552b52125425c03b0a908640"
-    },
-    ".claude/agents/systems-designer.md": {
-      "adapter": "claude",
-      "from": "packs/game-studio/roles/systems-designer.md",
-      "sha256": "bded037db347db2793b903fa3ab89e1a64687e5fe921e2b956a174e56664d9af"
-    },
-    ".claude/agents/technical-artist.md": {
-      "adapter": "claude",
-      "from": "packs/game-studio/roles/technical-artist.md",
-      "sha256": "6fee25a0fc808b41242f863735ef6320c1925dba92667b6eb7d1ee6c0fc8c7a8"
-    },
-    ".claude/agents/technical-director.md": {
-      "adapter": "claude",
-      "from": "packs/game-studio/roles/technical-director.md",
-      "sha256": "455b42c664f2fd798201ee54e6a90616a17cb91b768ca98ffdc8013a8cf8bd2e"
-    },
-    ".claude/agents/tools-programmer.md": {
-      "adapter": "claude",
-      "from": "packs/game-studio/roles/tools-programmer.md",
-      "sha256": "e46bc5fcb95474d403d01168d9e86171504fa344774b4f2e8938663de88f15ff"
-    },
-    ".claude/agents/ui-programmer.md": {
-      "adapter": "claude",
-      "from": "packs/game-studio/roles/ui-programmer.md",
-      "sha256": "323d38446f234aeb77805e2eb74a492c166441e6109c7c4a8b85d52049399f34"
-    },
-    ".claude/agents/ux-designer.md": {
-      "adapter": "claude",
-      "from": "packs/game-studio/roles/ux-designer.md",
-      "sha256": "b275955b9528e54f769785655d0c4fd96400cb22b6c8cbaf1a1712dbd1f6113e"
-    },
-    ".claude/agents/web-build-specialist.md": {
-      "adapter": "claude",
-      "from": "packs/game-studio/roles/web-build-specialist.md",
-      "sha256": "3f425385299dfb9ee3745d7e7ba58cb08e6ecd0de8c145b8e2c987c055e77b14"
-    },
-    ".claude/agents/webgl-shader-specialist.md": {
-      "adapter": "claude",
-      "from": "packs/game-studio/roles/webgl-shader-specialist.md",
-      "sha256": "211f37778d38f4640d82091b898c81574e874a435ef3273a2b7e877a4673e53d"
-    },
-    ".claude/agents/world-builder.md": {
-      "adapter": "claude",
-      "from": "packs/game-studio/roles/world-builder.md",
-      "sha256": "ae02db226a5373ab88fa5c3e81eefd63416b178b19e609267abbf2949b8f014b"
-    },
-    ".claude/agents/writer.md": {
-      "adapter": "claude",
-      "from": "packs/game-studio/roles/writer.md",
-      "sha256": "f1ceb0520dd17f67720c161fdd61237d9b0a4f9e36f0317049bddf27ba135495"
-    },
     ".claude/docs/CLAUDE-local-template.md": {
       "from": "packs/game-studio/files/.claude/docs/CLAUDE-local-template.md",
       "sha256": "18158b03f609cafb3abdef3f70f21f3ee4aefc2c8d5c7df623d9f46c7f9db435"
     },
-    ".claude/docs/agent-coordination-map.md": {
-      "from": "packs/game-studio/files/.claude/docs/agent-coordination-map.md",
-      "sha256": "c6c1d25ee488c16292c43cceb276f11a97b81e5dcb59431ba4b80631a13f5f00"
-    },
-    ".claude/docs/agent-roster.md": {
-      "from": "packs/game-studio/files/.claude/docs/agent-roster.md",
-      "sha256": "a9535cdc74e48cabe213457bf623d980cd7fcca7606b24179bf1b7fe7eb41725"
-    },
-    ".claude/docs/director-gates.md": {
-      "from": "packs/game-studio/files/.claude/docs/director-gates.md",
-      "sha256": "0834b98969915d54100a73ed39bdc76f40476a593212079b008732d731a13bd0"
-    },
     ".claude/docs/directory-structure.md": {
       "from": "packs/game-studio/files/.claude/docs/directory-structure.md",
       "sha256": "99af4384edb105abd329ef23ab63a95ad3a017132a771b96fced161251da6dae"
-    },
-    ".claude/docs/hooks-reference/hook-input-schemas.md": {
-      "from": "packs/game-studio/files/.claude/docs/hooks-reference/hook-input-schemas.md",
-      "sha256": "d55d46c5459d5317a61b98c7058eacb101f476368e67af6a3491185a2aa813bc"
-    },
-    ".claude/docs/hooks-reference/post-merge-asset-validation.md": {
-      "from": "packs/game-studio/files/.claude/docs/hooks-reference/post-merge-asset-validation.md",
-      "sha256": "bdf0b7dd6fb01bbe08c0fe8c0e74035b90f3b44692541d4ba1d353c9823da1fb"
-    },
-    ".claude/docs/hooks-reference/post-sprint-retrospective.md": {
-      "from": "packs/game-studio/files/.claude/docs/hooks-reference/post-sprint-retrospective.md",
-      "sha256": "022cecf8189033ea3b1c3b9e7518ad26a89ea2791b7c91186300536497afd14a"
-    },
-    ".claude/docs/quick-start.md": {
-      "from": "packs/game-studio/files/.claude/docs/quick-start.md",
-      "sha256": "80180959704f8d034161bcd6146f976d4ef0808b12858b006055f43a64b4f9ab"
-    },
-    ".claude/docs/review-workflow.md": {
-      "from": "packs/game-studio/files/.claude/docs/review-workflow.md",
-      "sha256": "5473fff8fd07ed08d9c6c918a251fab3a253ee89c6a99ed208a835146aa134c7"
     },
     ".claude/docs/rules-reference.md": {
       "from": "packs/game-studio/files/.claude/docs/rules-reference.md",
@@ -250,14 +23,6 @@
       "from": "packs/game-studio/files/.claude/docs/setup-requirements.md",
       "sha256": "713d653ccdbf06f966fcfabf2ba506836f35b21f411d1e2cf16f75ec5a53c50a"
     },
-    ".claude/docs/skills-reference.md": {
-      "from": "packs/game-studio/files/.claude/docs/skills-reference.md",
-      "sha256": "b66a200e3b1647ac7e64f85718dad0d8f0945f901b40d5ae57a0f65ccd13623c"
-    },
-    ".claude/docs/templates/accessibility-requirements.md": {
-      "from": "packs/game-studio/files/.claude/docs/templates/accessibility-requirements.md",
-      "sha256": "851a7cfd354f539de368fdc7063c61399a3d0a6a43ae6ee5a7215874c905a2e1"
-    },
     ".claude/docs/templates/architecture-decision-record.md": {
       "from": "packs/game-studio/files/.claude/docs/templates/architecture-decision-record.md",
       "sha256": "a73f51a1d24a579e0c3ccf49fa916a9d1ab73f2b53286d9d134a1887e5794888"
@@ -266,25 +31,9 @@
       "from": "packs/game-studio/files/.claude/docs/templates/architecture-traceability.md",
       "sha256": "a5d5ecea2290ccad676dac49bc33e6f5e3a1f6b1f5e288d560a41c755f6ea4eb"
     },
-    ".claude/docs/templates/art-bible.md": {
-      "from": "packs/game-studio/files/.claude/docs/templates/art-bible.md",
-      "sha256": "763d85c3ce5cb297c73603ac48718e4a73bf01b908d2e283693d8f678e71edd6"
-    },
     ".claude/docs/templates/changelog-template.md": {
       "from": "packs/game-studio/files/.claude/docs/templates/changelog-template.md",
       "sha256": "cb4dad3cbc41b1501babe53cc9f00be1311aed39f3ea19f57d77ecc0bb9314b1"
-    },
-    ".claude/docs/templates/collaborative-protocols/design-agent-protocol.md": {
-      "from": "packs/game-studio/files/.claude/docs/templates/collaborative-protocols/design-agent-protocol.md",
-      "sha256": "c5c778e3d9ecb80d224944510c67be99861f9f96b4ac07f6660d06e6e0a971e4"
-    },
-    ".claude/docs/templates/collaborative-protocols/implementation-agent-protocol.md": {
-      "from": "packs/game-studio/files/.claude/docs/templates/collaborative-protocols/implementation-agent-protocol.md",
-      "sha256": "b20603859a855f1db31ae09c2a9967d27aa4dd0f4b2fc87b673698e837dd9b54"
-    },
-    ".claude/docs/templates/collaborative-protocols/leadership-agent-protocol.md": {
-      "from": "packs/game-studio/files/.claude/docs/templates/collaborative-protocols/leadership-agent-protocol.md",
-      "sha256": "1dc94ef150e6a1bbe3d13faa704b0fd3e29f87bd6100782686360218b9bf6b58"
     },
     ".claude/docs/templates/concept-doc-from-prototype.md": {
       "from": "packs/game-studio/files/.claude/docs/templates/concept-doc-from-prototype.md",
@@ -294,41 +43,13 @@
       "from": "packs/game-studio/files/.claude/docs/templates/design-doc-from-implementation.md",
       "sha256": "4c93e09ef73f0e5dec142eb442537f1deee2960c56890d2163a7ab4c516c0501"
     },
-    ".claude/docs/templates/difficulty-curve.md": {
-      "from": "packs/game-studio/files/.claude/docs/templates/difficulty-curve.md",
-      "sha256": "3aeaa80aa5152065bb5dd641838d98efcb9ec651293a4831e32a0c823199ab18"
-    },
-    ".claude/docs/templates/economy-model.md": {
-      "from": "packs/game-studio/files/.claude/docs/templates/economy-model.md",
-      "sha256": "22af6a9df657a17e8155a6130d04a8ce04c095e5dcb7ad5c2648449013b35a58"
-    },
-    ".claude/docs/templates/faction-design.md": {
-      "from": "packs/game-studio/files/.claude/docs/templates/faction-design.md",
-      "sha256": "abe1d5720e68169e349156bbcb42db135ecca25bf1510dda5ddd1deb3980f257"
-    },
-    ".claude/docs/templates/game-concept.md": {
-      "from": "packs/game-studio/files/.claude/docs/templates/game-concept.md",
-      "sha256": "e796e0795556a30cb7996e8ee26a44e29576ce45017cf9ba72314090573bb1b6"
-    },
     ".claude/docs/templates/game-design-document.md": {
       "from": "packs/game-studio/files/.claude/docs/templates/game-design-document.md",
       "sha256": "c7a3665d1a47d25c4224bb9d19dc15a0e609594d8ed8841347822fd9d1b0aaec"
     },
-    ".claude/docs/templates/game-pillars.md": {
-      "from": "packs/game-studio/files/.claude/docs/templates/game-pillars.md",
-      "sha256": "3603610be7704cdee1c421813cd248ce07a410969dc3416aa2b9e4959801d3c8"
-    },
-    ".claude/docs/templates/hud-design.md": {
-      "from": "packs/game-studio/files/.claude/docs/templates/hud-design.md",
-      "sha256": "7759c0311047baaad28db5610e4a754f585928801a8e30845b34f1204f229385"
-    },
     ".claude/docs/templates/incident-response.md": {
       "from": "packs/game-studio/files/.claude/docs/templates/incident-response.md",
       "sha256": "8ba68a9ac8a1f404c5fd785b2a3c9287ed52873bb7acf028e6eef1bb6f9dab4c"
-    },
-    ".claude/docs/templates/interaction-pattern-library.md": {
-      "from": "packs/game-studio/files/.claude/docs/templates/interaction-pattern-library.md",
-      "sha256": "3eaace0e01737a9c248a331393cb618e3ae35aedcae86d0937d216d2daccd7ac"
     },
     ".claude/docs/templates/level-design-document.md": {
       "from": "packs/game-studio/files/.claude/docs/templates/level-design-document.md",
@@ -345,10 +66,6 @@
     ".claude/docs/templates/pitch-document.md": {
       "from": "packs/game-studio/files/.claude/docs/templates/pitch-document.md",
       "sha256": "ed0a544b18032bad4c9dcbe9a79b1154f943e1c5df210d308976f590eb8889b6"
-    },
-    ".claude/docs/templates/player-journey.md": {
-      "from": "packs/game-studio/files/.claude/docs/templates/player-journey.md",
-      "sha256": "786d45beef8e3e9444dfa0f22904ec3d09f4fad433c015a509b206f4d1be3324"
     },
     ".claude/docs/templates/post-mortem.md": {
       "from": "packs/game-studio/files/.claude/docs/templates/post-mortem.md",
@@ -378,146 +95,14 @@
       "from": "packs/game-studio/files/.claude/docs/templates/sound-bible.md",
       "sha256": "9e1e63cbcc751113702d33a2134e05032994cd84a9a70acdf09909ec77f9b087"
     },
-    ".claude/docs/templates/sprint-plan.md": {
-      "from": "packs/game-studio/files/.claude/docs/templates/sprint-plan.md",
-      "sha256": "f019112a58a5a73379922697e937a412785153bc93c4be10be339d4e97b229d5"
-    },
-    ".claude/docs/templates/systems-index.md": {
-      "from": "packs/game-studio/files/.claude/docs/templates/systems-index.md",
-      "sha256": "3c474f75f71d12c3175b7be58013f58f615f316ba8fa8533ebb94197c85634c1"
-    },
-    ".claude/docs/templates/technical-design-document.md": {
-      "from": "packs/game-studio/files/.claude/docs/templates/technical-design-document.md",
-      "sha256": "252a276128b70c61619ad86f8b7e3eed9dbe859fd3c4873f184b0ae3ca3f5d5c"
-    },
-    ".claude/docs/templates/technical-preferences.md": {
-      "from": "packs/game-studio/files/.claude/docs/templates/technical-preferences.md",
-      "sha256": "7108398826f22879aa685bd0236f123f705a8e5c4655c66fb9162664744e607d"
-    },
-    ".claude/docs/templates/test-evidence.md": {
-      "from": "packs/game-studio/files/.claude/docs/templates/test-evidence.md",
-      "sha256": "a6c857d42f29ea3f3264cc2cef66063b62d57b9a4ef87e4af7c08e98547b7a72"
-    },
-    ".claude/docs/templates/test-plan.md": {
-      "from": "packs/game-studio/files/.claude/docs/templates/test-plan.md",
-      "sha256": "56e330553c0d7d32f807d9174947ad55ee174eb3f1fabc2d7d5529f1bfdc4377"
-    },
-    ".claude/docs/templates/ux-spec.md": {
-      "from": "packs/game-studio/files/.claude/docs/templates/ux-spec.md",
-      "sha256": "aae493abbe971f9d4bd4631520a87f917467347f93f0817fdb76caebe63a7bcc"
-    },
     ".claude/docs/templates/vertical-slice-report.md": {
       "from": "packs/game-studio/files/.claude/docs/templates/vertical-slice-report.md",
       "sha256": "87f8ba47dfef82301b6f81a378c29d139ffe11913088af681439b0700beab3c7"
-    },
-    ".claude/docs/workflow-catalog.yaml": {
-      "from": "packs/game-studio/files/.claude/docs/workflow-catalog.yaml",
-      "sha256": "1868b4564c579cdc85c16cdcb626f133b5f8bdd438fd86f4200174eb98e10626"
-    },
-    ".claude/skills/architecture-decision/SKILL.md": {
-      "adapter": "claude",
-      "from": "packs/game-studio/skills/architecture-decision/SKILL.md",
-      "sha256": "e623077179f286c5c51ebd2b355aa7df9c63eb2a10b84537b3f349c672e8b12d"
-    },
-    ".claude/skills/architecture-review/SKILL.md": {
-      "adapter": "claude",
-      "from": "packs/game-studio/skills/architecture-review/SKILL.md",
-      "sha256": "87cabe800c9553367c6ef136f60de2b1403818e1fa34afb4cab158ae047504e5"
-    },
-    ".claude/skills/art-bible/SKILL.md": {
-      "adapter": "claude",
-      "from": "packs/game-studio/skills/art-bible/SKILL.md",
-      "sha256": "38f2b398d9787302b6443c5bbbba314b1f92d66468c5f8df48d0ab6b738ecd00"
-    },
-    ".claude/skills/asset-audit/SKILL.md": {
-      "adapter": "claude",
-      "from": "packs/game-studio/skills/asset-audit/SKILL.md",
-      "sha256": "0d37f35dfd07df25425e0d6b5f7ba1fa83af1f7f07aaf38c6615013678bf3fa7"
-    },
-    ".claude/skills/asset-spec/SKILL.md": {
-      "adapter": "claude",
-      "from": "packs/game-studio/skills/asset-spec/SKILL.md",
-      "sha256": "7a8ee5ec6c9bafc83f57e639c84a6e2c3fab0930ce6bc1a93b3115a14fbcd5cb"
-    },
-    ".claude/skills/balance-check/SKILL.md": {
-      "adapter": "claude",
-      "from": "packs/game-studio/skills/balance-check/SKILL.md",
-      "sha256": "339da9ff90063d36aabb3005d0ff44bf8ca2ea8d1017d332cd5ab1206bf376c4"
-    },
-    ".claude/skills/brainstorm/SKILL.md": {
-      "adapter": "claude",
-      "from": "packs/game-studio/skills/brainstorm/SKILL.md",
-      "sha256": "39d97486e260e82bc4b8c3e5fa16dd890104a4d22f960ab726119aee4395e4b0"
-    },
-    ".claude/skills/bug-report/SKILL.md": {
-      "adapter": "claude",
-      "from": "packs/game-studio/skills/bug-report/SKILL.md",
-      "sha256": "3e07e4c3e84bf0eec3cefb8ced765ec5b40a44efcedde4f879a4e33a855c0526"
-    },
-    ".claude/skills/code-review/SKILL.md": {
-      "adapter": "claude",
-      "from": "packs/game-studio/skills/code-review/SKILL.md",
-      "sha256": "210fd2f78df81ac172d7b789c5764c39b07cd51176e167760fb3df3d2ff788d4"
     },
     ".claude/skills/consistency-check/SKILL.md": {
       "adapter": "claude",
       "from": "packs/game-studio/skills/consistency-check/SKILL.md",
       "sha256": "6f0de66f46bc9d62fd53779000a315541805e246b4de731f33906b68ff17086a"
-    },
-    ".claude/skills/content-audit/SKILL.md": {
-      "adapter": "claude",
-      "from": "packs/game-studio/skills/content-audit/SKILL.md",
-      "sha256": "930cde1acebd29f89e2ee2bbcc146fb15568925c782875ad7dc24b20d96b6e12"
-    },
-    ".claude/skills/create-architecture/SKILL.md": {
-      "adapter": "claude",
-      "from": "packs/game-studio/skills/create-architecture/SKILL.md",
-      "sha256": "570075e82da1c16d5cfbb321cd6a117d34c6a006056a222245ffb8deea1de9e5"
-    },
-    ".claude/skills/create-control-manifest/SKILL.md": {
-      "adapter": "claude",
-      "from": "packs/game-studio/skills/create-control-manifest/SKILL.md",
-      "sha256": "070fd84809e64304ab8804bc84d848a6f4d8e772d207d4ad4d7fcb08c553aa7c"
-    },
-    ".claude/skills/design-review/SKILL.md": {
-      "adapter": "claude",
-      "from": "packs/game-studio/skills/design-review/SKILL.md",
-      "sha256": "00d05375ba44cb52162362b88fa959043b82a0ee5cf58e63d57311e9feee6259"
-    },
-    ".claude/skills/design-system/SKILL.md": {
-      "adapter": "claude",
-      "from": "packs/game-studio/skills/design-system/SKILL.md",
-      "sha256": "679129f62049acfcb6a50243996228224bcce00b414a705db523a8afdc377c14"
-    },
-    ".claude/skills/localize/SKILL.md": {
-      "adapter": "claude",
-      "from": "packs/game-studio/skills/localize/SKILL.md",
-      "sha256": "453f552aa1ee9dae581694c0f49e10092fa95d0f72b6734dacd97e44ff5a9be1"
-    },
-    ".claude/skills/map-systems/SKILL.md": {
-      "adapter": "claude",
-      "from": "packs/game-studio/skills/map-systems/SKILL.md",
-      "sha256": "87d9fbd5fd554f88f2a2d27844ffdd32a5d297d7323c45227b6562dbfbdace60"
-    },
-    ".claude/skills/perf-profile/SKILL.md": {
-      "adapter": "claude",
-      "from": "packs/game-studio/skills/perf-profile/SKILL.md",
-      "sha256": "6815f170dfa8c7de61da14c28e8d3a25395372c7f95dafab95813a0ff4a7016c"
-    },
-    ".claude/skills/playtest-report/SKILL.md": {
-      "adapter": "claude",
-      "from": "packs/game-studio/skills/playtest-report/SKILL.md",
-      "sha256": "ff2a6034bcc28385761f612e4ef6856bab255bd4c67582efe94809bdaf4c5c0e"
-    },
-    ".claude/skills/propagate-design-change/SKILL.md": {
-      "adapter": "claude",
-      "from": "packs/game-studio/skills/propagate-design-change/SKILL.md",
-      "sha256": "edf18946ba90e63d37516f918093ff1f62d46bb1a952b7342c2d4eb068e1ca24"
-    },
-    ".claude/skills/prototype/SKILL.md": {
-      "adapter": "claude",
-      "from": "packs/game-studio/skills/prototype/SKILL.md",
-      "sha256": "134be767832198e0270bb3c18278b407ec259fdd70d4e422fdde8920548227de"
     },
     ".claude/skills/quick-design/SKILL.md": {
       "adapter": "claude",
@@ -533,21 +118,6 @@
       "adapter": "claude",
       "from": "packs/game-studio/skills/review-all-gdds/SKILL.md",
       "sha256": "d7a7b474691d4c5953c09a3e1c68a8f7f1f940dbdca9e432b2e56d2efeb3309c"
-    },
-    ".claude/skills/team-audio/SKILL.md": {
-      "adapter": "claude",
-      "from": "packs/game-studio/skills/team-audio/SKILL.md",
-      "sha256": "8681ed3c3c72e0e87fb82be257c0c21404e0cde19eafaf5b5abaffafe941ed74"
-    },
-    ".claude/skills/team-narrative/SKILL.md": {
-      "adapter": "claude",
-      "from": "packs/game-studio/skills/team-narrative/SKILL.md",
-      "sha256": "9959626482ed8607f8a93a7fcf2c3d03546621592784d56a22b70cfe387ca0d4"
-    },
-    ".claude/skills/team-ui/SKILL.md": {
-      "adapter": "claude",
-      "from": "packs/game-studio/skills/team-ui/SKILL.md",
-      "sha256": "09e3ce9d53fe05052cb6893a3286485d35ed884dad8f62663fd3850c20032bdd"
     },
     ".claude/skills/tech-debt/SKILL.md": {
       "adapter": "claude",
@@ -568,21 +138,6 @@
       "adapter": "claude",
       "from": "packs/game-studio/skills/test-setup/SKILL.md",
       "sha256": "48217c98390c92025af1fc0c8e9fa664551517e5b0e7150f5efe2a2db4c86ea9"
-    },
-    ".claude/skills/ux-design/SKILL.md": {
-      "adapter": "claude",
-      "from": "packs/game-studio/skills/ux-design/SKILL.md",
-      "sha256": "0164ffe61250f54db03824751c8d20b9694676bc5ebc64284341cd57858f239b"
-    },
-    ".claude/skills/ux-review/SKILL.md": {
-      "adapter": "claude",
-      "from": "packs/game-studio/skills/ux-review/SKILL.md",
-      "sha256": "4204ff755205b396279508c79a409c18b9c65ef7152d312c37e4d87f6546c753"
-    },
-    ".claude/skills/vertical-slice/SKILL.md": {
-      "adapter": "claude",
-      "from": "packs/game-studio/skills/vertical-slice/SKILL.md",
-      "sha256": "5e7c465c87bef244b223408f6d163becc03d86c1a5b9825cc82149b56ce59897"
     },
     ".oriens/notices/LICENSE": {
       "from": "LICENSE",
