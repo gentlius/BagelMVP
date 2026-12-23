@@ -25,7 +25,7 @@ HTML5 모바일 웹 캐주얼 게임이다. 한 손가락 입력(드래그 + 더
 
 작업을 시작할 때 아래를 읽는다.
 
-- `.claude/docs/technical-preferences.md`: 엔진 설정, 이름 규칙, 성능 예산, 금지 패턴, 전문 역할 라우팅
+- `.claude/docs/technical-preferences.md`: 엔진 설정, 이름 규칙, 성능 예산, 금지 패턴
 - `docs/engine-reference/html5/VERSION.md`: 엔진 API 변경과 지식 공백 경고. 위쪽 표는 참고 문서 기준 버전이고 프로젝트 버전이 아니다. 프로젝트 버전은 위의 `package.json`·`package-lock.json`을 본다.
 - `.claude/docs/directory-structure.md`: 폴더 구조
 
@@ -46,11 +46,11 @@ PixiJS v8은 v7과 API가 크게 다르다. PixiJS 코드를 쓰거나 검토하
 
 | 단계 | 정하는 쪽 | 예 |
 |------|-----------|----|
-| 팀 자율 | Director Group 11인이 안에서 정한다. 1층: creative-director · technical-director · producer. 2층: game-designer · lead-programmer · art-director · audio-director · narrative-director · qa-lead · release-manager · localization-lead | 장면 구조, UI 배치 선택지, 구현 방식, 수식 세부, 예외 처리 |
-| 사용자에게 보고 | 팀이 정하고, 결정과 근거를 요약해 사용자에게 알린다 | 영역 간 충돌, 여러 GDD에 걸친 결정, 설계 검토 결과 |
-| 사용자 결정 | 사용자가 정한다. 팀은 질문과 선택지를 준비한다 | 핵심 콘셉트 변경, 범위 확대·축소, 수익화 방향, 내러티브 기둥, 게임의 정체를 바꾸는 결정 |
+| 팀 자율 | 코디가 정한다. 못 정하면 관제가 정한다 | 장면 구조, UI 배치 선택지, 구현 방식, 수식 세부, 예외 처리 |
+| 사용자에게 보고 | 코디나 관제가 정하고, 결정과 근거를 요약해 사용자에게 알린다 | 영역 간 충돌, 여러 GDD에 걸친 결정, 설계 검토 결과 |
+| 사용자 결정 | 사용자가 정한다. 코디는 질문과 선택지를 준비한다 | 핵심 콘셉트 변경, 범위 확대·축소, 수익화 방향, 내러티브 기둥, 게임의 정체를 바꾸는 결정 |
 
-디렉터 둘 이상이 서로 상의해서 풀 수 있는 문제는 팀이 정한다. 팀 의견이 정말 갈리거나 팀 권한을 넘을 때만 사용자 결정으로 넘긴다.
+코디와 관제가 풀 수 있는 문제는 둘이 정한다. 둘의 권한을 넘을 때만 사용자 결정으로 넘긴다.
 
 ## 문서 자리
 

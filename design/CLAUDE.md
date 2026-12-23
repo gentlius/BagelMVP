@@ -35,4 +35,4 @@ Use `/quick-design` to author.
 - Interaction pattern library: `design/ux/interaction-patterns.md`
 - Accessibility requirements: `design/ux/accessibility-requirements.md`
 
-Use `/ux-design` to author. Validate with `/ux-review` before passing to `/team-ui`.
+Use `/ux-design` to author. Validate with `/ux-review` before implementation.

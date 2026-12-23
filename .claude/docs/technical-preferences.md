@@ -2,7 +2,6 @@
 
 <!-- Initial pin 2026-05-29 (manual, before template HTML5 support landed). -->
 <!-- Updated 2026-06-11: CCGS template now supports HTML5/PixiJS via /setup-engine html5. -->
-<!-- Engine Specialists section rewritten to use new HTML5 specialist set. -->
 <!-- All agents reference this file for project-specific standards and conventions. -->
 
 ## Engine & Language
@@ -84,42 +83,3 @@
 
 <!-- Quick reference linking to full ADRs in docs/architecture/ -->
 - [No ADRs yet — use /architecture-decision to create one when implementation begins]
-
-## Engine Specialists
-
-> **업데이트 2026-06-11**: CCGS 템플릿에 HTML5/PixiJS 전용 specialist agent 5종이 추가되어
-> stretch-범용 라우팅(gameplay-programmer + technical-artist + ui-programmer)을 폐기하고
-> 전용 라우팅으로 전환. ADR-0001 (Engine Specialist Separation Policy) 적용 — TypeScript
-> 코드 품질은 `pixijs-specialist`에 흡수 (단일 언어 정책).
-
-- **Primary**: html5-specialist (브라우저 API, 플랫폼 아키텍처, 모바일 웹 perf)
-- **Framework Specialist**: pixijs-specialist (PixiJS 8.x — scene graph, Assets, Filters, Ticker, ParticleContainer, Federated events; TypeScript 코드 품질도 함께 소유)
-- **Shader Specialist**: webgl-shader-specialist (커스텀 GLSL Filter, WebGL2/WebGPU dual-target)
-- **Build Specialist**: web-build-specialist (Vite config, 번들 최적화, asset pipeline, PWA, CI/CD)
-- **E2E Test Specialist**: playwright-e2e-specialist (브라우저 e2e, 모바일 device emulation, viewport/touch 시뮬, screenshot regression)
-- **Additional Specialists** (engine-agnostic):
-  - performance-analyst (모바일 web 60fps 검증, 메모리 프로파일링)
-  - audio-director / sound-designer (Web Audio API, Howler.js, @pixi/sound 결정)
-- **Routing Notes**:
-  - PixiJS API를 사용하는 `.ts` / `.js` 파일 → `pixijs-specialist`
-  - 브라우저 API (Storage, fetch, Workers), 플랫폼 결정 (PWA, Capacitor) → `html5-specialist`
-  - 커스텀 GLSL Filter 작성 → `webgl-shader-specialist` (Filter wrapper는 `pixijs-specialist`)
-  - `vite.config.ts` / `tsconfig.json` / `package.json` 스크립트 → `web-build-specialist`
-  - `tests/e2e/*.spec.ts` Playwright e2e → `playwright-e2e-specialist`
-  - 일반 architecture review → `html5-specialist`
-
-### File Extension Routing
-
-| File Extension / Type | Specialist to Spawn |
-|-----------------------|---------------------|
-| Game code (`.ts`, `.js` using PixiJS) | pixijs-specialist |
-| Platform / browser API code (`.ts` / `.js`, no Pixi) | html5-specialist |
-| Custom shader files (`.glsl`, `.wgsl`, `.vert`, `.frag`, `.vs`, `.fs`) | webgl-shader-specialist |
-| Build config (`vite.config.*`, `tsconfig.json`, `package.json` scripts) | web-build-specialist |
-| E2E test files (`tests/e2e/**/*.spec.ts`) | playwright-e2e-specialist |
-| Unit test files (`tests/unit/**/*.test.ts`) | pixijs-specialist or gameplay-programmer |
-| HTML entry (`index.html`) | html5-specialist |
-| PWA manifest (`public/manifest.json`) | web-build-specialist |
-| CI workflows (`.github/workflows/*.yml`) | web-build-specialist |
-| Stylesheets (`.css` — minimal in canvas-based games) | html5-specialist |
-| General architecture review | html5-specialist |

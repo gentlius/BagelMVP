@@ -50,7 +50,7 @@ paths:
 
 - 새 엔딩·업적 아이디어는 반드시 `endings-achievements.md §9 Candidate Pool`에 먼저 등록한다.
 - **§3-4 업적 표 또는 §3-1~3-3 엔딩 섹션에 올라간 항목 = 구현 의무 발생.** 미확정 상태로 올리는 것은 금지.
-- 승격 절차: Candidate Pool → game-designer 승인 → §3 이동 + §9 체크리스트 추가 + Candidate Pool 항목 제거.
+- 승격 절차: Candidate Pool → 코디 승인(못 정하면 관제) → §3 이동 + §9 체크리스트 추가 + Candidate Pool 항목 제거.
 - 이미 Steam에 등록된 업적은 삭제 불가 (Steam 정책). 조건 변경만 허용.
 
 ### 리뷰 제외 대상
